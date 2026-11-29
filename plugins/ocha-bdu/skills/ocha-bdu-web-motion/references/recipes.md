@@ -201,6 +201,70 @@ function openSheet(back, label, onCancel) {
 
 For a destructive choice, focus the **safe** button, not the destructive one. Never `confirm()`.
 
+## 6b. Centred pop-up with a native `<dialog>` (CSS and JavaScript)
+
+For a pop-up in the middle of the screen (an enlarged image, a short notice) the native `<dialog>`
+already gives the top layer, the backdrop, `aria-modal`, focus trapping and Escape. What it lacks is
+motion: it appears and, worse, **disappears at once**. One shared class gives every pop-up of the
+project the same enter and leave; one function closes it after the leave has played. From El
+Candelario (Nov 2026).
+
+```css
+/* In the shared stylesheet, never per pop-up: two pop-ups must not drift apart. */
+@keyframes layer-in { from { opacity: 0; transform: translateY(var(--move-layer)); } }
+@keyframes layer-out { to { opacity: 0; transform: translateY(calc(var(--move-layer) / 2)); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+.layer[open] { animation: layer-in var(--dur-enter) var(--ease-enter) backwards; }
+.layer[open]::backdrop { animation: fade-in var(--dur-leave) linear backwards; }
+.layer[open].leaving { animation: layer-out var(--dur-leave) var(--ease-in) forwards; }
+.layer[open].leaving::backdrop { animation: fade-out var(--dur-leave) linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .layer[open] { animation: fade-in .15s linear backwards; }
+  .layer[open].leaving { animation: fade-out .12s linear forwards; }
+}
+/* Centring with the individual `translate` property leaves `transform` free for the animation. */
+.popup { inset: 50% auto auto 50%; translate: -50% -50%; margin: 0; max-height: calc(100svh - 48px); overflow: auto; }
+```
+
+```js
+// Close with the leave: mark "leaving", close for real when the dialog's own animation ends, or
+// after 450ms if the browser never says so. Only the dialog's own animationend counts: a video or
+// a counter inside it fires its own.
+function closeLayer(dialog) {
+  if (!dialog.open || dialog.classList.contains("leaving")) return;   // never close twice
+  dialog.classList.add("leaving");
+  var done = false;
+  function finish(e) {
+    if (done || (e && e.target !== dialog)) return;
+    done = true;
+    dialog.removeEventListener("animationend", finish);
+    dialog.classList.remove("leaving");
+    dialog.close();
+  }
+  dialog.addEventListener("animationend", finish);
+  setTimeout(finish, 450);
+}
+
+function openLayer(dialog, opener) {
+  dialog.classList.add("layer");
+  // Escape leaves the same way, instead of vanishing.
+  dialog.addEventListener("cancel", function (e) { e.preventDefault(); closeLayer(dialog); });
+  // A tap on the backdrop closes too (the click lands on the dialog itself, not its content).
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) closeLayer(dialog); });
+  dialog.addEventListener("close", function () { if (opener) opener.focus({ preventScroll: true }); });
+  document.body.append(dialog);
+  dialog.tabIndex = -1;
+  dialog.showModal();
+  dialog.focus({ focusVisible: false });   // the dialog itself, not "Close": no ring on iPhone
+}
+```
+
+Heavy content inside (an animation, a large image) is created when the pop-up opens, not with the
+page, so nobody downloads it who never opens it. Tests: assert `getComputedStyle(dialog).animationName`
+right after opening (`layer-in`) and right after Escape (`layer-out`, still open), then that it is
+gone and focus is back on the opener.
+
 ## 7. Swipe between pages, as a carousel (CSS and JavaScript)
 
 ```css

@@ -109,7 +109,10 @@ Google’s Material 3 transitions are the reference here, and they agree with th
 
 - **Settle the value** that changed (see `bump()` in the recipes). A transform does nothing to an
   inline element, so give an inline `<span>` `display: inline-block` for the length of the settle.
-- **Count up in steps, then settle** (18 steps × 40ms), not a long tween.
+- **Count up in steps, then settle** (18 steps × 40ms), not a long tween. A total that changes (a
+  price going 19.90 → 23.80) counts the same way. The counting digits are `aria-hidden`; the live
+  region holds a visually hidden copy with the final figure, so a screen reader hears it once, not
+  every step. No count on the first paint or with reduced motion.
 - **Timers run on the wall clock,** not by adding up `setTimeout`s: store the deadline, redraw
   every 100ms, re-read the clock on `visibilitychange`. On pause keep the time left; on resume
   move the deadline. Skip the cues a frozen phone missed; don’t play them late.
@@ -152,6 +155,13 @@ The full, working pager is in `references/recipes.md`. The rules it follows:
 - **Focus the layer itself, not its first button,** with `{ focusVisible: false }`. Focusing
   “Close” draws a focus ring on it the first time on iPhone.
 - **Guard against closing twice** (a `closing` flag).
+- **Closing waits for the exit.** Mark the layer “leaving”, let the leave animation play, and only
+  then call `close()`: on `animationend` from the layer itself (not a video or child inside it), with
+  a 450ms fallback. Catch the `cancel` event (`preventDefault()`) so Escape leaves the same way,
+  instead of vanishing. Native `<dialog>` closes instantly otherwise.
+- **One shared class for every layer’s enter and leave** (rise 24px and fade in over `--dur-enter`;
+  sink 12px and fade out over `--dur-leave`; backdrop fades), in the shared stylesheet, so two
+  dialogs never drift apart.
 - **Sheets:** add the “in” class inside a `requestAnimationFrame` so the start state paints; the
   backdrop fades over `--dur-leave`, the sheet rises from `translateY(24px)`. Remove it after the
   leave finishes. A tap on the backdrop cancels; a destructive choice gets focus on the **safe**
@@ -212,7 +222,15 @@ The full, working pager is in `references/recipes.md`. The rules it follows:
   layer and blurred timer digits on iPhone.
 - **Don’t animate blur per frame** over moving images. Keep it constant during a drag.
 - **Looping previews:** animated WebP in a plain `<img>`, not `<video autoplay>`, which phones
-  block.
+  block (iPhone Low Power Mode stops autoplay and shows the poster). Animated WebP also keeps
+  transparency in every browser. If it has to be a video with a transparent background, it takes two
+  files: WebM VP9 with alpha (Chrome, Firefox) and HEVC with alpha in a `.mov` (Safari), the MOV
+  listed first as `video/quicktime; codecs="hvc1"` so only Safari picks it. A video with a baked-in
+  background never matches the page colour exactly: the encoder shifts it, and it shows as a box.
+- **A loop starts on its poster frame.** The first frame of the loop is the still that shows while
+  it loads (everything in place); otherwise the moment it starts, things vanish at once.
+- **Version regenerated media in the URL** (`?v=3`). Images and videos are cached for days; a new
+  file under the same name keeps showing the old one.
 
 ## 10. Check it like a user would
 
@@ -224,6 +242,8 @@ The full, working pager is in `references/recipes.md`. The rules it follows:
 - **Test on a real iPhone,** installed to the home screen when it’s an app. The traps in
   `references/ios-and-pwa.md` don’t show up in a desktop browser.
 - **Resize the window,** not a container, to check every width.
+- **Accessibility scans wait for the motion to end** (`el.getAnimations({ subtree: true })` →
+  `finished`). Mid-fade, axe measures a contrast nobody sees and fails the test.
 
 ## 11. OCHA products
 

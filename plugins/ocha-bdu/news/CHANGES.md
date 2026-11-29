@@ -2,6 +2,12 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.11.29
+
+- Pop-ups on websites and web apps now open and close smoothly: they rise and fade in, and on closing (also with Escape or a tap outside) they sink and fade out instead of vanishing. Claude has ready-made code for it.
+- Prices and totals that change can count up to the new figure, while a screen reader hears only the final number once.
+- Looping animations with a transparent background: Claude now knows when to use an animated WebP and when a video, and adds a version number to files that are regenerated, so browsers don’t keep showing the old one.
+
 ## 2026.11.26.4
 
 - Updating a Word review document that others are commenting on: Claude now makes the change in Word for the web, and checks whether comments are attached to a picture before replacing it, so nobody’s edits or comments get lost.
