@@ -275,7 +275,8 @@ template: kicker text box at left 80, so the blue edge lands on the 72 px margin
   Generic `#009EDB` · Conflict `#ED1847` · Climate `#72BF44` · Food insecurity `#FFC800` · Gender `#A05FB4`.
   White text on blue, red and purple; **black** text on green and yellow (white fails contrast there).
   These are the brand-portal themes snapped to the `ocha-bdu-visual-identity` palette (the portal’s
-  `#FF004B`/`#BD8CBF`/`#64BDEA` are off-palette — see the Canva cleanup audit). Label box at left 80 so the
+  `#FF004B`/`#BD8CBF` are off-palette — see the Canva cleanup audit; `#64BDEA` is in the palette, a tint
+  of the OCHA Blue ramp). Label box at left 80 so the
   pill edge lands on 72.
 - **Section labels** (page 10, “THE CHALLENGE”, “THE SOLUTION”, “WHAT PARTNERS ARE SAYING”): the same pill as
   the country label.

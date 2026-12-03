@@ -142,7 +142,7 @@ branding, captions or lower third. → `export/`. [[ocha-video-thumbnail]]
 
 ## Reference build
 
-`…/ocha_quick_vid/video_editing/asg_sc_ukraine/` — the ASG Ratwatte Ukraine SC clip
+`…/ocha_quick_vid/local_only/video_editing/asg_sc_ukraine/` — the ASG Ratwatte Ukraine SC clip
 (9 Jul 2026), portrait 1080×1920, 1:45. Its root `README.md` has the exact rebuild commands and
 every timecode; its `assets/` has the recipe (`fg_v6_full.txt` + `branding_job.json`). Copy that
 folder as the template.

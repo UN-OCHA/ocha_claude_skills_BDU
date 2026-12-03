@@ -142,6 +142,14 @@ only read (`list_guidelines`, `get_guideline_page` as Markdown); its strengths a
 (search, metadata, comments, targets, collections), creative templates and brand-essentials
 reads. Use it for those once enabled; use our server for anything that changes the brand site.
 
+**Image blocks with text beside them** (the Image block, `positioning` Left or Right): set `ratio` to
+the middle one, `"1:1"`, or the small-image one, `"1:2"`. Never the large image (`"2:1"`). House convention
+(Javier, 3 Dec 2026).
+
+**Borders on image blocks:** only when the image has a white background, so its edge doesn’t
+vanish into the page. An image with any other background gets no border (`hasBorder: false`).
+(Javier, 3 Dec 2026.)
+
 **Dividers:** change the style with `update_block_settings(id, {"style": "Dashed"})` only — touching
 `isLine` 500s. House convention (Javier, 8 Oct 2026): **dashed** between subsections inside a section,
 **solid** between the page's main sections.

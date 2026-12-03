@@ -2,6 +2,11 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.3
+
+- Brand portal image blocks with text beside them now use the middle or small image size, never the large one.
+- Image blocks get a border only when the picture has a white background.
+
 ## 2026.11.29
 
 - Pop-ups on websites and web apps now open and close smoothly: they rise and fade in, and on closing (also with Escape or a tap outside) they sink and fade out instead of vanishing. Claude has ready-made code for it.

@@ -1,7 +1,7 @@
 {
   "_note": "Worked example — USG Tom Fletcher Venezuela briefing, Spanish social subtitles + bilingual centred lower third + OCHA logo-click ending. 1080x1080. This is the exact job that produced temp/usg_es/USG_es_FULL.mp4 in the ocha_quick_vid repo. Copy + edit for the next clip.",
-  "src": "~/OCHA DMU Dropbox/<your-name>/Design/Resources/ocha_quick_vid/temp/USG_MS_briefing_venezuela_8_july_CLEAN.mp4",
-  "out": "~/OCHA DMU Dropbox/<your-name>/Design/Resources/ocha_quick_vid/temp/usg_es/USG_es_FULL.mp4",
+  "src": "~/OCHA DMU Dropbox/<your-name>/Design/Resources/ocha_quick_vid/local_only/temp/USG_MS_briefing_venezuela_8_july_CLEAN.mp4",
+  "out": "~/OCHA DMU Dropbox/<your-name>/Design/Resources/ocha_quick_vid/local_only/temp/usg_es/USG_es_FULL.mp4",
   "canvas": [1080, 1080],
   "fps": 30,
   "footage_end": 69.97,
