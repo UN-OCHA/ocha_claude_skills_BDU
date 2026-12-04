@@ -4,12 +4,14 @@ description: >
   The OCHA BDU standard for organising job folders, naming files and choosing export formats. Applies to every
   BDU job: videos, maps, charts, infographics, reports, logo packages, social posts,
   presentations. Use whenever saving, exporting or delivering anything, creating or
-  tidying a job folder, naming a file, handling draft versions, archiving old versions,
+  tidying a job folder, naming a file, handling draft versions, archiving old versions, opening an
+  Adobe master (InDesign, Illustrator, After Effects, Premiere Pro, Photoshop) or checking which Adobe
+  version to use,
   or finishing a job. Trigger on "save this", "export", "where should this go", "name
   the file", "folder structure", "organise the folder", "clean up the folder", "final
   version", "archive", "we're done", "PNG or JPEG", "which format", "file too big", "re-export", "update the file", "review round", "before and after", "page to comment on",
   "pick up this job", "take over this job", "hand this over", "where does this stand", "make available offline", "online only", "file is empty", "README", "CLAUDE.md", "project notes",
-  "document this", "editable .ai", "Illustrator file", "export to Illustrator", "send it to the
+  "document this", "draft", "which InDesign version", "update Adobe", "can't open the file", "editable .ai", "Illustrator file", "export to Illustrator", "send it to the
   designer", "they want to edit it". Also use when starting a job or coming back to one: every job keeps a
   README.md and a CLAUDE.md. The other OCHA skills point here for every file and
   folder rule.
@@ -128,6 +130,46 @@ updated:
 - **Nothing lives only in the conversation.** If the next person would have to ask “why is it
   like this?”, the answer belongs in `CLAUDE.md`.
 
+### Adobe apps: everyone on the latest version
+
+(Javier, 4 Dec 2026.) A file saved in a newer Adobe version can’t be opened normally in an older
+one: InDesign refuses it outright (only an IDML copy gets through), and Illustrator, After Effects
+and Premiere Pro lose or warn on newer features. One person on a newer version moves the file
+forward for everyone the moment they save. This happened on the GHO 2027 At a Glance: the English
+InDesign file was saved from InDesign 2027 while the designer was on 2026.
+
+- **Before opening an Adobe master** (`.indd`, `.ai`, `.aep`, `.prproj`, `.psd`), check which
+  versions are installed. On a Mac: `ls /Applications | grep -i adobe` (Adobe names them by year:
+  “Adobe InDesign 2027”). On Windows, the Creative Cloud app lists them. Then check the newest
+  version Adobe has released: the Creative Cloud app’s *Apps* list shows “Update” next to any app
+  that is behind.
+- **If this computer is behind the latest:** remind the person to update in the Creative Cloud app
+  before working, and say why (above). Don’t open the file in the old version and save it.
+- **If the file was last saved in an older version than the one you will use:** say so before saving.
+  Saving moves it to the newer version for everyone, so the colleagues working on it must update too.
+  When unsure, keep the old copy in `archive/` under a name that says the version
+  (`…_indesign2026.indd`).
+- **Write the version in the notes:** the job’s `README.md` says which version the masters need
+  (“Open in InDesign 2027”).
+- **Remind the team:** when you notice a new Adobe version has come out, or a colleague is behind,
+  say in one line that BDU works on the latest version and they should update.
+
+### Adobe masters: one person at a time, closed when done
+
+(Javier, 4 Dec 2026.) Job folders are shared on Dropbox. While a master is open, InDesign leaves a
+lock file next to it (`~<name>~….idlk`), and a colleague who opens it gets an “in use” warning, or
+Dropbox makes a conflicted copy. On the GHO 2027 At a Glance the update waited until the previous
+designer closed the file.
+
+- **Before opening a master, check that nobody else has it open.** A `~….idlk` file next to an
+  `.indd` means it is open somewhere. Say who probably has it (the job’s `CLAUDE.md` says who is
+  working on it) and wait. Never open a copy to get round it.
+- **When the update is done, close what you opened:** save, check the export, then close the
+  document. Close only that document, not the app: the person may have other unsaved work open in
+  it. Quit the app only if Claude started it in this session.
+- **Never leave a master open at the end of a session.** Someone else may pick up the job from
+  another computer.
+
 ### Generated work: the tools live in `tools/`, only the result goes to `export/`
 
 When a final is produced by something else — an HTML page printed to PDF, an SVG rendered
@@ -166,7 +208,14 @@ Use only the parts that apply, always in that order.
 | Format as page size or pixels | `a4`, `1080x1920` |
 | **No dates in final file names** (Javier, 11 Nov 2026). A date goes in only for a dated folder of recurring outputs (`export/2026-09-14_priorities/`), as year-month-day | — |
 | Language last, two letters — **only when the job comes in more than one language** | `_en`, `_fr`, `_es`, `_ar`, `_ru`, `_zh` |
-| Never `final`, `new`, `latest` or `copy` | — |
+| Never `draft`, `final`, `new`, `latest` or `copy` | — |
+
+**No `draft` in file names** (Javier, 4 Dec 2026). Every version is a draft until it becomes the
+final product, and the file that goes out is whichever one exists at that moment. People share and
+rename what they receive (an “_draft” file goes out as the real thing), and the final then needs a
+new name, which breaks the links already shared. Keep one name from the first export to the last
+and export over it (§4). When copies circulating need telling apart, the job’s notes can add a small
+version code inside the file instead.
 
 Country codes rather than names, because names change — Türkiye, Occupied Palestinian
 Territory — and codes don’t. OCHA geodata and location maps already use them.

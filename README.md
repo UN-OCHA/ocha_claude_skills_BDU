@@ -34,6 +34,8 @@ reinstall.
 | `ocha-bdu-layout` | Laying out OCHA reports and templates in InDesign or Word — grid, styles, key figures, tables, chart frames, template checks |
 | `ocha-bdu-data` | Humanitarian funding figures from the official sources — CERF, the country-based pooled funds, the Pooled Funds hub and FTS: check a figure, see which fund and allocation it came from, pull tables for charts |
 | `ocha-bdu-dropbox-links` | Public Dropbox links that open for anyone, not only the OCHA team, and a check for links that ask people to sign in. One-time setup connects your own Dropbox |
+| `ocha-bdu-datawrapper` | BDU only: BDU’s Datawrapper charts — change the data without losing colours and formats, republish, export SVGs for InDesign, copy charts for a new year. One-time setup with your own key on the BDU account |
+| `ocha-bdu-content-module` | Editing articles on the HPC content module (humanitarianaction.info) in your own Chrome — text, top figures, maps and images, alt text and credits, chart embeds, publishing, embargoed pages. Needs your own content module account |
 | `ocha-bdu-utilities` | Small BDU tools. Today: study a video from a link or file, with frames, a transcript with timings, the caption and its cuts |
 
 ---

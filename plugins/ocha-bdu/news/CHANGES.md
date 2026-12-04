@@ -2,6 +2,14 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.4.2
+
+- New: Claude can now update BDU’s Datawrapper charts for you: change the figures without losing colours and formats, republish so the web page updates, and export the SVG for InDesign at the same size as before. It needs a one-time setup with your own key on the BDU Datawrapper account.
+- New: Claude can edit GHO, HNRP and other articles on the HPC content module (humanitarianaction.info) in your own Chrome: top figures, text, maps and images with their alt text and credits, chart embeds, and publishing. You need your own content module account (from the HPC tools team).
+- File names no longer say “draft”: a file keeps one name from the first export to the last, and each new export goes over it, so links already shared keep working.
+- When Claude finishes updating an InDesign or Illustrator file, it now closes it, and before opening one it checks nobody else has it open. An open file in a shared Dropbox folder blocks the next person.
+- Javi recommends: update all your Adobe apps (InDesign, Illustrator, Photoshop, Premiere Pro, After Effects) to the latest version, in the Creative Cloud app. BDU works on the latest version only, and a file saved in a newer InDesign can’t be opened in an older one. Claude checks the version before opening a master file.
+
 ## 2026.12.4
 
 - Every final PDF now opens the same way in Acrobat: page only (no sidebar), single page, the whole page in view, on page 1, with the document’s title in the window bar. Claude sets this itself when it prints, exports or compresses a PDF, and asks for a proper title when the file has none (Preview and Chrome ignore these settings).
