@@ -2,6 +2,7 @@
 
     python3 export_ai.py page.html  [-o page.ai] [--no-check]
     python3 export_ai.py chart.svg  [-o chart.ai]
+    python3 export_ai.py page.html  -o page.ai --pdf export/page.pdf   (the final PDF too)
 
 What you get: the page's vector artwork exactly as Chrome draws it, with
   - live text: one text object per block (heading, paragraph, label...), in the real fonts,
@@ -18,7 +19,8 @@ is matched against the page's text; anything that can't be matched is left as it
 and reported, never dropped. The result is then checked letter by letter against the PDF.
 
 Needs: macOS, Google Chrome, Adobe Illustrator (2024 or later) and the page's fonts installed.
-Python standard library only (the optional pixel check uses Pillow + numpy if present).
+Python standard library only (the optional pixel check uses Pillow + numpy if present; --pdf
+needs pikepdf).
 
 Tests, after changing anything here - each should report no solid pixel differences:
     python3 export_ai.py tests/bar_chart.svg -o /tmp/bar_chart.ai     (SVG, tags, rotated label)
@@ -27,8 +29,10 @@ Tests, after changing anything here - each should report no solid pixel differen
     python3 export_ai.py tests/one_pager_full_page_background.html -o /tmp/one_pager.ai
         (full-page tagged SVG background under logos and text: Background must be the bottom
         layer; it once ended up on top, hiding every word)
+    python3 tests/test_map_labels.py      (a map clipped to its frame, labels that also appear
+        elsewhere on the page, and the --pdf opening view: checks the .ai itself, prints PASS)
 """
-import argparse, glob, json, os, re, shutil, statistics, subprocess, sys, tempfile, time
+import argparse, glob, json, math, os, pathlib, re, shutil, statistics, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -130,16 +134,15 @@ def lay_out(src, stage):
             w, h = svg_size(svg)
             page = os.path.join(stage, "page.html")
             open(page, "w", encoding="utf-8").write(
-                SVG_PAGE.format(base="file://" + os.path.dirname(os.path.abspath(src)) + "/", svg=svg))
-            chrome.load("file://" + page)
+                SVG_PAGE.format(base=pathlib.Path(src).resolve().parent.as_uri() + "/", svg=svg))
+            chrome.load_file(page)
             pdf = chrome.pdf(printBackground=True, preferCSSPageSize=False, scale=4 / 3,
                              paperWidth=w / 72, paperHeight=h / 72,
                              marginTop=0, marginBottom=0, marginLeft=0, marginRight=0)
             scale, vw, vh = 1.0, w, h
         else:
             # HTML: CSS px to pt at 0.75, so a 210mm page stays 210mm.
-            chrome.load("file://" + os.path.abspath(src))
-            pdf = chrome.pdf(printBackground=True, preferCSSPageSize=True)
+            pdf = chrome.print_html(src)
             box = re.search(rb"/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]", pdf)
             if not box:
                 fail("couldn't read the page size of Chrome's PDF")
@@ -214,8 +217,9 @@ def strip(s):
     return re.sub(r"\s", "", s)
 
 
-def match_blocks(blocks, pieces):
-    """Group pieces into the page's text blocks. Returns [(block, lines)], unmatched pieces."""
+def match_blocks(blocks, pieces, distance):
+    """Group pieces into the page's text blocks. Returns [(block, lines)], unmatched pieces.
+    When several blocks have the same text, the one nearest the PDF text wins (`distance`)."""
     todo = {}
     for bi, b in enumerate(blocks):
         todo.setdefault(strip(b["text"]), []).append(bi)
@@ -256,7 +260,12 @@ def match_blocks(blocks, pieces):
         if best:
             blines, bused = best
             key = "".join(p["stripped"] for l in blines for p in l)
-            matched.append((blocks[todo[key].pop(0)], blines))
+            # Load-bearing: the same word can be a map label and a chip elsewhere on the page.
+            # Taking the first block with that text gave the label the chip's layer, hidden
+            # under the map (INSARAG Annual Overview 2026, Dec 2026).
+            bi = min(todo[key], key=lambda i: distance(blocks[i], blines[0][0])) if len(todo[key]) > 1 else todo[key][0]
+            todo[key].remove(bi)
+            matched.append((blocks[bi], blines))
             for p in bused:
                 free.remove(p)
         else:
@@ -535,13 +544,39 @@ def check(stage, pdf, out):
     return report
 
 
+# ------------------------------------------------------------------------------- final PDF ---
+def finish_pdf_module():
+    """finish_pdf (and pikepdf) for --pdf, loaded before the long build: the .ai alone needs neither."""
+    sys.path.insert(0, os.path.dirname(HERE))
+    try:
+        import finish_pdf
+    except ImportError:
+        fail("--pdf needs pikepdf: python3 -m pip install --user pikepdf")
+    return finish_pdf
+
+
+def save_final_pdf(fp, pdf, dest, title=None):
+    """The PDF Chrome printed for the .ai is the final too: same layout, so the two can't drift.
+    Saved with the BDU opening view."""
+    dest = os.path.abspath(dest)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    problem = fp.finish(pdf, title, dest)
+    print(f"PDF: {dest}")
+    if problem:
+        print(f"  WARNING: {problem}. {fp.ADVICE}, and export again.")
+
+
 # -------------------------------------------------------------------------------------- main ---
 def main():
     ap = argparse.ArgumentParser(description="Export an HTML page or SVG as an editable Illustrator file.")
     ap.add_argument("input")
     ap.add_argument("-o", "--output")
     ap.add_argument("--no-check", action="store_true", help="skip the letter-by-letter check")
+    ap.add_argument("--pdf", help="also save the final PDF here, from the same layout, with the BDU "
+                                  "opening view (finish_pdf.py; needs pikepdf)")
+    ap.add_argument("--title", help="the final PDF's title (default: the page's <title>; an SVG has none)")
     a = ap.parse_args()
+    fp = finish_pdf_module() if a.pdf else None
     src = os.path.abspath(a.input)
     if not os.path.exists(src) or not os.path.getsize(src):
         fail(f"{src} is missing or 0 bytes (a Dropbox online-only file? Make it available offline).")
@@ -553,7 +588,18 @@ def main():
         dump = run_jsx(stage, "dump", dict(pdf=pdf))
         page_h = dump["page"][1] - dump["page"][3]
         pieces, _blank = pieces_from(dump["frames"])
-        matched, unmatched, missing = match_blocks(structure["blocks"], pieces)
+
+        def distance(block, piece):
+            """From the block's first letter on the page to where the piece starts in the PDF (pt):
+            left edge to left edge, baseline to baseline (estimated as calibrate() does)."""
+            if not block.get("first"):
+                return math.inf
+            l, t, r, b = block["first"]
+            x, y = to_world(piece["q"], piece["left"], piece["y"])
+            base = (t + b) / 2 * scale + 0.34 * block["size"] * scale
+            return math.hypot(x - l * scale, (dump["page"][1] - y) - base)
+
+        matched, unmatched, missing = match_blocks(structure["blocks"], pieces, distance)
         plans, unconverted, failed = plan_text(matched, scale)
         ok_blocks = [(b, l) for b, l in matched if not any(b is fb for fb, _, _ in failed)]
         matched_frames, frame_layer = set(), {}
@@ -573,10 +619,15 @@ def main():
         assign, order, clashes = assign_layers(dump, structure, matched_frames, frame_layer,
                                                {p["layer"] for p in plans}, scale, offset)
         res = run_jsx(stage, "build", dict(pdf=pdf, out=out, items=[i["bounds"] for i in dump["items"]],
-                                           assign=assign, layers=order, texts=plans))
+                                           assign=assign, layers=order, texts=plans,
+                                           drop=sorted(matched_frames)))
         print(f"AI: {out}")
+        if a.pdf:
+            save_final_pdf(fp, pdf, a.pdf, a.title)
         print("Layers (objects): " + ", ".join(res["layers"]))
-        print(f"Text: {len(ok_blocks)} blocks as {len(plans)} text objects")
+        print(f"Text: {len(ok_blocks)} blocks as {len(plans)} text objects"
+              + (f"; {res['nested']} imported text fragments inside clipping groups (map labels) replaced"
+                 if res["nested"] else ""))
         if unmatched or unconverted:
             n = sum(len(p["frames"]) for p in unmatched) + sum(len(p["frames"]) for p in unconverted)
             print(f"  NOT converted, left as imported ({n} fragments, layer 'Text (not converted)'):")

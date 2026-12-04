@@ -299,6 +299,41 @@ Aim for the best quality at the smallest file size.
   on high-density screens (a 1080×1440 post exports as 2160×2880). The file name carries the real pixel
   size. Make the photos inside at 2x too, from the original, not an upscaled working copy.
 
+### Final PDFs open the same way: the BDU opening view
+
+Every final PDF BDU delivers opens like this (Javier, 2 Dec 2026):
+
+| Setting (Acrobat: File → Properties → Initial View) | Value |
+|---|---|
+| Navigation tab | **Page Only** (no sidebar) |
+| Page layout | **Single Page** |
+| Magnification | **Fit Page** |
+| Open to page | **1** |
+| Window options | none, except **Show: Document Title** |
+
+And it has a **proper title** in its properties (the window bar shows it, not the file name): the
+document’s real name, taken from the page’s `<title>`, never a file name or “Untitled”.
+
+**This is never a manual step.** The skill’s tools set it on every PDF they write:
+
+```bash
+python3 <skill>/scripts/print_pdf.py tools/index.html -o export/<name>.pdf     # HTML → final PDF
+python3 <skill>/scripts/finish_pdf.py export/<name>.pdf [--title "…"]          # any other PDF
+```
+
+- **HTML to PDF:** print with `print_pdf.py`, not Chrome’s print dialog or a bare `--print-to-pdf`
+  (those set only the title). A job’s own build script calls `print_pdf.py`, or `finish_pdf.py` on the
+  PDF it wrote, as its last step.
+- **With an editable .ai:** `export_ai.py … --pdf export/<name>.pdf` writes the final PDF from the
+  same layout, finished (see below).
+- **Compressing:** the `ocha-bdu-utilities` compress tool finishes its output too.
+- **A PDF from anywhere else** (InDesign, Canva, Illustrator): run `finish_pdf.py` on it before delivery.
+- The tools stop with a message when the title is missing or is only a file name. Fix the page’s
+  `<title>`, or pass `--title` with the document’s own name. Never make one up.
+- Acrobat honours these settings; Preview and Chrome ignore them, so check in Acrobat
+  (File → Properties → Initial View).
+- Needs pikepdf (`python3 -m pip install --user pikepdf`, a minute, no password, Mac and Windows).
+
 ### Always deliver an editable version
 
 Someone without Claude must be able to change the work. So every final goes out with a version a
@@ -332,7 +367,12 @@ can also go out as an **editable .ai**: the same artwork, with live text and nam
 ```bash
 python3 <skill>/scripts/export_ai/export_ai.py page.html -o export/<name>.ai
 python3 <skill>/scripts/export_ai/export_ai.py chart.svg -o export/<name>.ai
+python3 <skill>/scripts/export_ai/export_ai.py page.html -o <name>.ai --pdf export/<name>.pdf
 ```
+
+`--pdf` also saves the final PDF, printed from the same layout as the .ai and finished with the BDU
+opening view, so the two can’t drift apart. Its title is the page’s `<title>`; an SVG has none, so
+add `--title "…"` with the document’s own name.
 
 `<skill>` is the folder this file is in.
 
@@ -396,6 +436,9 @@ The tags don’t change how the page looks, so add them to the build template on
     (`templates/newsprint/make_ai_source.py`).
 - **Check the merged file:** export each artboard from Illustrator back to PNG and compare it with the
   finals. Only anti-aliasing should differ.
+- **Maps and other clipped artwork:** labels inside an SVG map (clipped to its frame) come out once,
+  as live text in their own text layer, even when the same word appears elsewhere on the page.
+  `tests/test_map_labels.py` checks it.
 - **Known limits.** CSS gradients arrive as pattern fills. Underlines and highlights are separate
   shapes, so move them with the text. Text at angles other than 0, 90, 180 or 270 degrees stays as
   imported letters. Large headings may sit up to about 1pt off, because Illustrator kerns slightly

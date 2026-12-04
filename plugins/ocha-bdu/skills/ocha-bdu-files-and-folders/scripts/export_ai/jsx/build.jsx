@@ -49,9 +49,36 @@ try {
       target = groups[key];
     }
     it.move(target, ElementPlacement.PLACEATEND);
-    if (it.typename == "TextFrame") it.name = "Not converted: " + it.contents;
   }
   for (var i = 0; i < doomed.length; i++) doomed[i].remove();
+
+  // One pass over every imported text fragment left, top level or inside a group. Matched ones
+  // inside a clipping group that stayed whole (a map clipped to its frame) aren't top-level
+  // objects, so the loop above never sees them: remove them too, the live text replaces them.
+  // Without this every map label was in the .ai twice, the copy often as single letters
+  // (INSARAG Annual Overview 2026, Dec 2026: 189 copies). Unmatched ones get a readable name.
+  var drop = {}, frames = [], holders = [], nested = 0;
+  for (var i = 0; i < ARGS.drop.length; i++) drop["__t" + ARGS.drop[i]] = true;
+  for (var i = 0, tfs = doc.textFrames, n = tfs.length; i < n; i++) frames.push(tfs[i]);
+  for (var i = 0; i < frames.length; i++) {
+    var f = frames[i], nm = f.name;
+    if (drop[nm]) { holders.push(f.parent); f.remove(); nested++; }
+    else if (/^__t\d+$/.test(nm)) f.name = "Not converted: " + f.contents;
+  }
+  // A clipping group left with nothing but its clipping path draws nothing: remove it, then
+  // check the group it was in the same way.
+  for (var i = 0; i < holders.length; i++) {
+    var holder = holders[i];
+    try { holder.typename; } catch (e) { continue; }   // already removed via another label
+    while (holder.typename == "GroupItem" && holder.clipped) {
+      var keeps = false, items = holder.pageItems;
+      for (var k = 0, m = items.length; k < m && !keeps; k++) keeps = !isClipping(items[k]);
+      if (keeps) break;
+      var up = holder.parent;
+      holder.remove();
+      holder = up;
+    }
+  }
   for (var l = 0; l < oldLayers.length; l++) {
     if (oldLayers[l].pageItems.length) throw oldLayers[l].pageItems.length + " objects left in the original layer";
     oldLayers[l].remove();
@@ -110,5 +137,5 @@ try {
   doc.saveAs(new File(ARGS.out), s);
   for (var l = 0; l < doc.layers.length; l++) summary.push(doc.layers[l].name + " " + doc.layers[l].pageItems.length);
 } finally { doc.close(SaveOptions.DONOTSAVECHANGES); }
-writeResult({ layers: summary });
+writeResult({ layers: summary, nested: nested });
 "ok";

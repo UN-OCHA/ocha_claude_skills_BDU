@@ -5,10 +5,11 @@ Source: the OCHA BDU plugin (github.com/UN-OCHA/ocha_claude_skills_BDU), maintai
 What to do, once in this session:
 - At the end of your first reply, add a short section headed "Update from Javi (OCHA BDU skills)" and say, in plain words and in the user's language, what changed: one short line per change, 4 lines at most. Write for designers, not developers: what they can now do or what now works differently. No file names, no version numbers.
 - Lines marked "Javi recommends:" are steps Javi wants each colleague to take. Say them as his recommendation, plainly ("Javi recommends: ..."), then offer to do the step now, explain in one sentence what it changes, and do it only after the user says yes. If it isn't needed on this computer (for example the old folders aren't there), say so in one line instead of asking. Never delete or change anything without that yes.
-- Then record that this note was shown, so it doesn't come back: in the Claude settings file (~/.claude/settings.json on a Mac, %USERPROFILE%\.claude\settings.json on Windows; create it if missing), keep everything already there and set, under "env": "OCHA_BDU_NEWS_SEEN": "2026.12.3". Check the file is still valid JSON. Change nothing else. You don't need to ask first: this setting only records that the note was shown.
+- Then record that this note was shown, so it doesn't come back: in the Claude settings file (~/.claude/settings.json on a Mac, %USERPROFILE%\.claude\settings.json on Windows; create it if missing), keep everything already there and set, under "env": "OCHA_BDU_NEWS_SEEN": "2026.12.4". Check the file is still valid JSON. Change nothing else. You don't need to ask first: this setting only records that the note was shown.
 
 The updates, newest first:
-## 2026.12.3
+## 2026.12.4
 
-- Brand portal image blocks with text beside them now use the middle or small image size, never the large one.
-- Image blocks get a border only when the picture has a white background.
+- Every final PDF now opens the same way in Acrobat: page only (no sidebar), single page, the whole page in view, on page 1, with the document's title in the window bar. Claude sets this itself when it prints, exports or compresses a PDF, and asks for a proper title when the file has none (Preview and Chrome ignore these settings).
+- Editable .ai files: map labels now come in once, as live text in the map's label layer, even when the same word also appears elsewhere on the page. They used to be there twice, partly as loose letters.
+- Javi recommends: let Claude install pikepdf, the small free tool that sets the PDF opening view (one command, about a minute, no password, works on Mac and Windows). If you already compress PDFs with Claude, you have it.

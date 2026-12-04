@@ -2,6 +2,12 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.4
+
+- Every final PDF now opens the same way in Acrobat: page only (no sidebar), single page, the whole page in view, on page 1, with the document’s title in the window bar. Claude sets this itself when it prints, exports or compresses a PDF, and asks for a proper title when the file has none (Preview and Chrome ignore these settings).
+- Editable .ai files: map labels now come in once, as live text in the map’s label layer, even when the same word also appears elsewhere on the page. They used to be there twice, partly as loose letters.
+- Javi recommends: let Claude install pikepdf, the small free tool that sets the PDF opening view (one command, about a minute, no password, works on Mac and Windows). If you already compress PDFs with Claude, you have it.
+
 ## 2026.12.3
 
 - Brand portal image blocks with text beside them now use the middle or small image size, never the large one.

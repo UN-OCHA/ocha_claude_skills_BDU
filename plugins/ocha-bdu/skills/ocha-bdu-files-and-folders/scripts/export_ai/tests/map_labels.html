@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map labels test page</title>
+<!-- Test content only. Reproduces the INSARAG Annual Overview 2026 bugs (Dec 2026):
+     1. The map is an inline SVG smaller than the page, so Chrome's PDF keeps it in its own
+        clipping group (not page-sized, never unwrapped). Its labels were left in the .ai twice:
+        the live text plus the PDF's imported letters inside the group.
+     2. "Italy" and "Chile" are also chips in the Training list, which comes FIRST in the HTML
+        but sits LOWER on the page. The labels' live text went to the chips' layer (Training)
+        instead of Map labels.
+     tests/test_map_labels.py checks both. -->
+<style>
+  @page { size: 148mm 105mm; margin: 0; }
+  html, body { margin: 0; }
+  body { width: 148mm; height: 105mm; font-family: "Roboto", sans-serif; color: #1F1F1F; background: #FFFFFF; }
+  .page { display: grid; grid-template-columns: 90mm 1fr; gap: 6mm; padding: 8mm; }
+  .training { grid-column: 2; grid-row: 1; margin-top: 30mm; }
+  .training h2 { font-size: 9pt; margin: 0 0 2mm; }
+  .chip { display: inline-block; font-size: 8pt; background: #E6F5FB; padding: 1mm 2mm; margin: 0 1mm 1mm 0; }
+  .map { grid-column: 1; grid-row: 1; }
+  .map h1 { font-size: 12pt; margin: 0 0 2mm; }
+  svg { display: block; width: 90mm; height: 60mm; background: #F2F2F2; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="training" data-ai-layer="Training" data-ai-text-layer="Training">
+    <h2>Trainings held</h2>
+    <span class="chip">Italy</span><span class="chip">Chile</span><span class="chip">Kenya</span>
+  </div>
+  <div class="map">
+    <h1>Activities by country</h1>
+    <svg viewBox="0 0 340 227" data-ai-layer="Map">
+      <path d="M-20 40 L120 10 L150 90 L60 140 Z" fill="#CBE7F5"/>
+      <path d="M150 90 L260 60 L360 150 L210 200 Z" fill="#9DD3EE"/>
+      <path d="M40 160 L150 150 L170 240 L20 250 Z" fill="#CBE7F5"/>
+      <circle cx="80" cy="60" r="4" fill="#009EDB"/>
+      <circle cx="230" cy="120" r="4" fill="#009EDB"/>
+      <circle cx="100" cy="190" r="4" fill="#009EDB"/>
+      <g data-ai-text-layer="Map labels" font-size="11" fill="#1F1F1F">
+        <text x="88" y="64">Italy</text>
+        <text x="238" y="124">Chile</text>
+        <text x="108" y="194">Colombia</text>
+      </g>
+    </svg>
+  </div>
+</div>
+</body>
+</html>

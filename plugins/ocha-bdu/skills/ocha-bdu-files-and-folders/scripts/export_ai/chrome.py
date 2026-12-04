@@ -4,7 +4,7 @@ Used by export_ai.py to lay a page out once and get two things from that same la
 the PDF (vector artwork and text positions) and the page's own structure (which letters
 belong to which text block, alignment, and the data-ai-* tags).
 """
-import base64, json, os, shutil, socket, struct, subprocess, tempfile, time, urllib.request
+import base64, json, os, pathlib, shutil, socket, struct, subprocess, tempfile, time, urllib.request
 
 
 def find_chrome():
@@ -146,6 +146,15 @@ class Chrome:
         # Web fonts and images must be in before anything is measured or printed.
         self.evaluate("Promise.all([document.fonts.ready,"
                       " ...Array.from(document.images).map(i => i.decode().catch(() => null))]).then(() => true)")
+
+    def load_file(self, path):
+        # Encoded, so a "#" or "%" in a folder name doesn't load the wrong file.
+        self.load(pathlib.Path(path).resolve().as_uri())
+
+    def print_html(self, path):
+        """Print an HTML file as BDU finals are printed: backgrounds on, page size from its @page."""
+        self.load_file(path)
+        return self.pdf(printBackground=True, preferCSSPageSize=True)
 
     def evaluate(self, expression):
         r = self.call("Runtime.evaluate", expression=expression, awaitPromise=True, returnByValue=True)

@@ -5,7 +5,10 @@ Re-encodes every image as JPEG at full resolution and keeps each image's
 colour space exactly as it was. See ../references/compress-pdf.md.
 
 Usage:
-    python3 compress_pdf.py input.pdf [output.pdf] [--quality 95] [--max-ppi N]
+    python3 compress_pdf.py input.pdf [output.pdf] [--quality 95] [--max-ppi N] [--title "…"]
+
+The command line also gives the result the BDU opening view and checks its title
+(finish_pdf.py in ocha-bdu-files-and-folders).
 
 Output defaults to "<input>_compressed.pdf" next to the input. The original
 is never changed.
@@ -236,6 +239,7 @@ def main():
     p.add_argument("--quality", type=int, default=95)
     p.add_argument("--max-ppi", type=int, default=None,
                    help="shrink images shown denser than this (e.g. 150 for screen only)")
+    p.add_argument("--title", help="document title, when the PDF has none (or only a file name)")
     p.add_argument("--max-page-px", type=int, default=None,
                    help="shrink images to this many pixels across the page width "
                         "(e.g. 2000 for screens, any page size)")
@@ -247,6 +251,23 @@ def main():
         sys.exit(str(e))
     check(a.input, out)
     print(out)
+    # The compressed PDF is a final: give it the BDU opening view and check its title
+    # (ocha-bdu-files-and-folders/scripts/finish_pdf.py). Done here, not in compress(),
+    # so compress() stays one self-contained file for the Copilot agent.
+    scripts = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                            "..", "..", "ocha-bdu-files-and-folders", "scripts"))
+    sys.path.insert(0, scripts)
+    try:
+        from finish_pdf import finish
+    except ImportError:  # a copy of this script on its own (the Copilot agent): say so, loudly
+        print("WARNING: opening view NOT set: finish_pdf.py (ocha-bdu-files-and-folders) isn't"
+              " beside this skill. Run it on the compressed PDF before delivering it.")
+        return
+    problem = finish(out, a.title)
+    if problem:
+        # Compression worked: warn, don't fail. Canva PDFs are often titled "Untitled design".
+        print(f"WARNING: {problem}. Set the document’s own title before delivering it:\n"
+              f'  python3 "{os.path.join(scripts, "finish_pdf.py")}" "{os.path.abspath(out)}" --title "…"')
 
 
 if __name__ == "__main__":
