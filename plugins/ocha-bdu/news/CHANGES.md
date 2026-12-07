@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.7
+
+- **Brand site (ocha-frontify):** on brand.unocha.org, buttons are only for the homepage. Everywhere else, including downloads, Claude now uses plain links.
+
 ## 2026.12.4.2
 
 - New: Claude can now update BDU’s Datawrapper charts for you: change the figures without losing colours and formats, republish so the web page updates, and export the SVG for InDesign at the same size as before. It needs a one-time setup with your own key on the BDU Datawrapper account.

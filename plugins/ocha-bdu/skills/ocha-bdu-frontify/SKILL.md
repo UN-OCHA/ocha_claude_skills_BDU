@@ -207,6 +207,8 @@ circulating.
 
 ## Links, text encoding and Chrome
 
+**Buttons only on the homepage. Everywhere else, links, including downloads** (Javier, 7 Dec 2026). Guideline pages list many downloads and versions of the same template; buttons there would be overwhelming, and keeping them to the homepage makes its few entry points stand out. A page built around one tool (DataViz, Wordmark Generator) gets a plain text link under the embed, not a button. In a text block a button is the Slate element `{"type":"button","buttonStyle":"primary",…}` inside a paragraph: don’t write one outside the homepage. Not to be confused with the Common Design **Button component**, which pages may show (embedded from the Storybook).
+
 **Links: always the permanent link** (Javier, 19 Nov 2026). Any link to a brand-site page, in a footer, block, callout or text, uses the page’s permanent link (`https://brand.unocha.org/r/…`), never the `/document/<id>#/<slug>` address someone pasted. The permanent link survives renames and moves. Get it with `list_pages(document_id)` or `get_page(page_id)` (`permanent_link`). Two pages can share a title (e.g. “This is OCHA” 3502611 and 4141374): match the pasted slug before choosing. Exception: a link to a section inside a page (no permanent link exists for sections) uses the section address, e.g. the footer’s “Frequently asked questions” → `/document/281801#/overview/visual-identity/frequently-asked-questions`; check it still works when that page is renamed or moved.
 
 **Encoding gotcha:** the Frontify code-block widget mis-decodes UTF-8 → keep custom-block content ASCII-only. SVG uploads work where PNG `file_upload` is blocked by CSP.
