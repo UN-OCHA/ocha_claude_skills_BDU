@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.7.2
+
+- Humanitarian Icons: Claude now gives the right licence. The icons are public domain: anyone can copy, change and share them without asking, and credit to OCHA is welcome but not required. (It used to say a credit was required.)
+
 ## 2026.12.7
 
 - **Brand site (ocha-frontify):** on brand.unocha.org, buttons are only for the homepage. Everywhere else, including downloads, Claude now uses plain links.

@@ -17,7 +17,7 @@ description: >
 # OCHA Humanitarian Icons
 
 The official OCHA Humanitarian Icons: **389 single-colour SVG icons** in OCHA blue
-(`#009edb`), maintained by the Brand and Design Unit (BDU). Licensed **CC BY 4.0**.
+(`#009edb`), maintained by the Brand and Design Unit (BDU). **Public domain**: anyone may copy, change and share them without permission. Credit to OCHA is welcome but not required; users are asked to tell ochavisual@un.org where they used them.
 
 ## Where everything lives
 
