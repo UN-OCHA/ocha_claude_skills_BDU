@@ -21,6 +21,8 @@ description: >
 
 # OCHA Video
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 One skill for any OCHA video job. This file holds what is true **every time**; the deep
 procedure for a particular kind of job lives in `references/` and is read on demand.
 

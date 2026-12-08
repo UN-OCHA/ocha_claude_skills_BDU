@@ -15,6 +15,8 @@ description: >
 
 # OCHA Design — Umbrella
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 This skill is a loader. It exists so the user can bring all three OCHA design
 skills into context with a single phrase. There is no standalone content
 here — everything lives in the three sibling skills.

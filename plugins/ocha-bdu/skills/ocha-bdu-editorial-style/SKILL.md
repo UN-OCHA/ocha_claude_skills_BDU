@@ -44,6 +44,15 @@ official name, but communications use the new term above.
 
 ## Non-negotiables
 
+- **No invented copy by default** (Javier, 8 Dec 2026). Never put a slogan, tagline, headline, title,
+  subtitle, call to action or section heading in a design unless it comes from the brief or the source
+  material. Use the client’s or source’s wording, changed only to fit (shorten, split across lines), and
+  keep note of where each line came from. If the layout needs a line the sources don’t have, put a visible
+  placeholder such as “[headline from client]” and ask. Body text from a source is kept as written: cut it,
+  don’t rewrite it.
+  **Suggestions stay suggestions:** if a strong line comes to mind, you may suggest it to the BDU designer
+  in the chat, clearly marked as your own suggestion and not from the source. It never goes into the
+  design, a draft, a mock-up or an option unless the designer says to use it.
 - **Curly quotes and apostrophes, always** (`'` → `’`, `"…"` → `“…”`). This is a global
   rule in `~/.claude/CLAUDE.md` — applies to everything, OCHA or not. Apply silently;
   don't announce it.

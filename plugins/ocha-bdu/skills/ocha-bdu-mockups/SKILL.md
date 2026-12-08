@@ -15,6 +15,8 @@ description: >
 
 # OCHA mockups
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 Turns a design into a realistic mockup by filling a Photoshop template’s smart object with it.
 Everything runs in Python on the computer: **Photoshop is not needed**. The template’s own
 shadows, reflections, lighting and blend modes are kept exactly; only the design changes.

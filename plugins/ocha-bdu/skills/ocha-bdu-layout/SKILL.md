@@ -15,6 +15,8 @@ description: >
 
 # OCHA layout
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 Rules and tools for OCHA page layouts, in InDesign and Word. Online products are not covered:
 each online platform has its own limits.
 
@@ -59,6 +61,18 @@ PDF) and never extract hidden images from it.
   needs them.
 - **Colours are named OCHA,** never UN: in swatches, styles, tips and notes.
 - **Icons:** OCHA Humanitarian Icons only, chosen by picture rather than name (`ocha-bdu-humanitarian-icons`).
+
+## Posters, roll-ups and banners: defaults
+
+From Javier’s feedback on the INSARAG roll-up (8 Dec 2026). These usually work; break any of them when a
+job calls for it, and say why.
+- **A real title as the heading, logos small in the footer.** A big logo makes a poor heading, especially
+  logos with the UN emblem. Lead with a title that says what the poster is about.
+- **Photos with a hard edge.** Feathered or faded photo edges tend to look old-fashioned.
+- **Fewer icons, labels first.** Use icons only where they help reading; a list can do with dots or lines.
+  Where icons stay, they’re smaller than their labels.
+- **A light footer.** A coloured footer band takes the weight of the whole visual; a thin separator line is
+  usually enough.
 
 ## Styles and overrides, any tool
 

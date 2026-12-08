@@ -5,9 +5,18 @@ Source: the OCHA BDU plugin (github.com/UN-OCHA/ocha_claude_skills_BDU), maintai
 What to do, once in this session:
 - At the end of your first reply, add a short section headed "Update from Javi (OCHA BDU skills)" and say, in plain words and in the user's language, what changed: one short line per change, 4 lines at most. Write for designers, not developers: what they can now do or what now works differently. No file names, no version numbers.
 - Lines marked "Javi recommends:" are steps Javi wants each colleague to take. Say them as his recommendation, plainly ("Javi recommends: ..."), then offer to do the step now, explain in one sentence what it changes, and do it only after the user says yes. If it isn't needed on this computer (for example the old folders aren't there), say so in one line instead of asking. Never delete or change anything without that yes.
-- Then record that this note was shown, so it doesn't come back: in the Claude settings file (~/.claude/settings.json on a Mac, %USERPROFILE%\.claude\settings.json on Windows; create it if missing), keep everything already there and set, under "env": "OCHA_BDU_NEWS_SEEN": "2026.12.8". Check the file is still valid JSON. Change nothing else. You don't need to ask first: this setting only records that the note was shown.
+- Then record that this note was shown, so it doesn't come back: in the Claude settings file (~/.claude/settings.json on a Mac, %USERPROFILE%\.claude\settings.json on Windows; create it if missing), keep everything already there and set, under "env": "OCHA_BDU_NEWS_SEEN": "2026.12.8.2". Check the file is still valid JSON. Change nothing else. You don't need to ask first: this setting only records that the note was shown.
 
 The updates, newest first:
+## 2026.12.8.2
+
+- Final PDFs now carry proper properties: a readable title (not the file name), author OCHA, a subject, keywords and the document language. Claude sets them on every PDF it makes, together with the opening view.
+- New: say "finish this PDF" and drop in a PDF from Word, PowerPoint, InDesign or Canva. Claude proposes the title, subject, keywords and language from the document's own wording, asks you to confirm, then sets them without changing anything else in the file.
+- Javi recommends: in InDesign, fill in File -> File Info and, in the PDF export settings (Advanced), set Display Title to Document Title and pick the Language. Word and PowerPoint on a Mac leave these blank, so always run "finish this PDF" on their PDFs.
+- Claude no longer invents slogans, taglines or headlines in designs: it uses the wording from the brief or the source, and leaves a visible placeholder such as "[headline from client]" when a line is missing. It may still suggest a line in the chat, clearly marked as its own.
+- The layout skill has new defaults for posters, roll-ups and banners: a real title as the heading with logos small in the footer, photos with a hard edge, fewer icons with the labels first, and a light footer instead of a coloured band.
+- Ask Claude which graphic styles BDU has and it shows each one with example pictures. Cut-out now has stills from the SG Awards film.
+
 ## 2026.12.8
 
 - **Spanish numbers (ocha-editorial-style):** Claude now follows the OCHA rules for Spanish figures: point for thousands (600.400), decimal comma (3,2 M), and billions written as thousands of millions (US$4.500 M).
@@ -27,9 +36,3 @@ The updates, newest first:
 - File names no longer say "draft": a file keeps one name from the first export to the last, and each new export goes over it, so links already shared keep working.
 - When Claude finishes updating an InDesign or Illustrator file, it now closes it, and before opening one it checks nobody else has it open. An open file in a shared Dropbox folder blocks the next person.
 - Javi recommends: update all your Adobe apps (InDesign, Illustrator, Photoshop, Premiere Pro, After Effects) to the latest version, in the Creative Cloud app. BDU works on the latest version only, and a file saved in a newer InDesign can't be opened in an older one. Claude checks the version before opening a master file.
-
-## 2026.12.4
-
-- Every final PDF now opens the same way in Acrobat: page only (no sidebar), single page, the whole page in view, on page 1, with the document's title in the window bar. Claude sets this itself when it prints, exports or compresses a PDF, and asks for a proper title when the file has none (Preview and Chrome ignore these settings).
-- Editable .ai files: map labels now come in once, as live text in the map's label layer, even when the same word also appears elsewhere on the page. They used to be there twice, partly as loose letters.
-- Javi recommends: let Claude install pikepdf, the small free tool that sets the PDF opening view (one command, about a minute, no password, works on Mac and Windows). If you already compress PDFs with Claude, you have it.

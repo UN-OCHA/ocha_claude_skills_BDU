@@ -11,6 +11,12 @@ switched on. Two settings in the user’s `~/.claude/settings.json` turn plugin 
 At the start of each new session, `hooks.json` shows Claude the note in `autoupdate.md`. Claude then
 asks the user once and adds the settings only if they say yes. After that the hook says nothing.
 
+## House rules (`houserules.md`)
+
+Rules Javi wants in every colleague’s session, even when no OCHA skill is loaded, are shown at the start of
+each session from `houserules.md` (first one: no invented copy, 8 Dec 2026). Keep it short and ASCII-only
+(Windows reads it with PowerShell); the full version of each rule lives in its skill.
+
 ## How the hook stays quiet — don’t “simplify” the command
 
 ```

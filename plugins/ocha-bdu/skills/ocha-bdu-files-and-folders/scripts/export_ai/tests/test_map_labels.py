@@ -26,7 +26,7 @@ EXPORT_AI = os.path.dirname(TESTS)
 sys.path.insert(0, EXPORT_AI)
 sys.path.insert(0, os.path.dirname(EXPORT_AI))
 from export_ai import run_jsx  # noqa: E402
-from finish_pdf import opening_view  # noqa: E402
+from finish_pdf import properties  # noqa: E402
 
 MAP_RIGHT = 100 / 25.4 * 72   # pt: the map column ends at 98mm, the Training chips start at 104mm
 LABELS = {"Italy": 2, "Chile": 2, "Colombia": 1}   # 2 = map label + Training chip
@@ -86,7 +86,7 @@ def main():
         expect("Map labels" in layers and "Map" in layers
                and layers.index("Map labels") < layers.index("Map"), "the Map labels layer is above Map")
 
-        v = opening_view(pdf)
+        v = properties(pdf)
         expect(v["page_mode"] == "/UseNone", "PDF opens with no sidebar (Page Only)")
         expect(v["page_layout"] == "/SinglePage", "PDF page layout is Single Page")
         expect(v["open_action"], "PDF opens on page 1 at Fit Page")

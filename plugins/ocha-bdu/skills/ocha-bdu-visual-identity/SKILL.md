@@ -18,6 +18,8 @@ description: >
 
 # OCHA Visual Identity
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 Authoritative source: **https://brand.unocha.org** and
 **https://un-ocha.github.io/ocha-common-design-system-BDU/**
 

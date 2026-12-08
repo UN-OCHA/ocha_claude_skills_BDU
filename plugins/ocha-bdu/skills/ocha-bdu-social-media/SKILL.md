@@ -13,6 +13,8 @@ description: >
 
 # OCHA social media graphics (Canva)
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 The deliverable is **only the Canva design link**. The social media team reviews it, edits text if
 needed and downloads the final JPEG themselves. BDU does not export PNG/JPEG unless asked (if ever
 needed: JPEG, it is photo-based), so the job folder never needs an `export/` of finals.

@@ -19,6 +19,8 @@ description: >
 
 # OCHA Animation
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 How OCHA animated graphics should **move**. The look comes from the other OCHA skills, except in a
 **named style** (below), which is a whole look, process and kit. Otherwise this skill is about
 smoothness, sequencing, transitions and getting a frame-perfect file out.

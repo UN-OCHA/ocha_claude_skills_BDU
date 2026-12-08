@@ -5,10 +5,11 @@ Re-encodes every image as JPEG at full resolution and keeps each image's
 colour space exactly as it was. See ../references/compress-pdf.md.
 
 Usage:
-    python3 compress_pdf.py input.pdf [output.pdf] [--quality 95] [--max-ppi N] [--title "…"]
+    python3 compress_pdf.py input.pdf [output.pdf] [--quality 95] [--max-ppi N]
+                            [--title "…"] [--subject "…"] [--keywords "…"] [--lang en-US]
 
-The command line also gives the result the BDU opening view and checks its title
-(finish_pdf.py in ocha-bdu-files-and-folders).
+The command line also finishes the result to the BDU standard: opening view, properties and
+language (finish_pdf.py in ocha-bdu-files-and-folders).
 
 Output defaults to "<input>_compressed.pdf" next to the input. The original
 is never changed.
@@ -240,6 +241,9 @@ def main():
     p.add_argument("--max-ppi", type=int, default=None,
                    help="shrink images shown denser than this (e.g. 150 for screen only)")
     p.add_argument("--title", help="document title, when the PDF has none (or only a file name)")
+    p.add_argument("--subject", help="the product’s full title")
+    p.add_argument("--keywords", help="2-3 topic words, comma-separated; OCHA is added")
+    p.add_argument("--lang", help="main language of the text, e.g. en-US, fr-FR, ar")
     p.add_argument("--max-page-px", type=int, default=None,
                    help="shrink images to this many pixels across the page width "
                         "(e.g. 2000 for screens, any page size)")
@@ -251,7 +255,7 @@ def main():
         sys.exit(str(e))
     check(a.input, out)
     print(out)
-    # The compressed PDF is a final: give it the BDU opening view and check its title
+    # The compressed PDF is a final: finish it to the BDU standard and check its properties
     # (ocha-bdu-files-and-folders/scripts/finish_pdf.py). Done here, not in compress(),
     # so compress() stays one self-contained file for the Copilot agent.
     scripts = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -260,14 +264,20 @@ def main():
     try:
         from finish_pdf import finish
     except ImportError:  # a copy of this script on its own (the Copilot agent): say so, loudly
-        print("WARNING: opening view NOT set: finish_pdf.py (ocha-bdu-files-and-folders) isn't"
+        print("WARNING: opening view and properties NOT set: finish_pdf.py (ocha-bdu-files-and-folders) isn’t"
               " beside this skill. Run it on the compressed PDF before delivering it.")
         return
-    problem = finish(out, a.title)
-    if problem:
+    try:
+        # name=: the title must not copy the ORIGINAL file's name either (the output adds _compressed).
+        missing = finish(out, a.title, subject=a.subject, keywords=a.keywords, lang=a.lang, name=a.input)
+    except (ValueError, RuntimeError) as e:
+        print(f"WARNING: opening view and properties NOT set: {e}")
+        return
+    if missing:
         # Compression worked: warn, don't fail. Canva PDFs are often titled "Untitled design".
-        print(f"WARNING: {problem}. Set the document’s own title before delivering it:\n"
-              f'  python3 "{os.path.join(scripts, "finish_pdf.py")}" "{os.path.abspath(out)}" --title "…"')
+        print(f"WARNING: {'; '.join(missing)}. Set them from the document’s own wording before delivering it:\n"
+              f'  python3 "{os.path.join(scripts, "finish_pdf.py")}" "{os.path.abspath(out)}" '
+              '--title "…" --subject "…" --keywords "…" --lang …')
 
 
 if __name__ == "__main__":

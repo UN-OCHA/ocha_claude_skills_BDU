@@ -12,7 +12,9 @@ description: >
   version", "archive", "we're done", "PNG or JPEG", "which format", "file too big", "re-export", "update the file", "review round", "before and after", "page to comment on",
   "pick up this job", "take over this job", "hand this over", "where does this stand", "make available offline", "online only", "file is empty", "README", "CLAUDE.md", "project notes",
   "document this", "draft", "which InDesign version", "update Adobe", "can't open the file", "editable .ai", "Illustrator file", "export to Illustrator", "send it to the
-  designer", "they want to edit it". Also use when starting a job or coming back to one: every job keeps a
+  designer", "they want to edit it", "finish this PDF", "PDF properties", "PDF title shows the file name",
+  "PDF metadata", "initial view". Also use when someone drops in a PDF exported from Word, PowerPoint,
+  InDesign or Canva to deliver. Also use when starting a job or coming back to one: every job keeps a
   README.md and a CLAUDE.md. The other OCHA skills point here for every file and
   folder rule.
 ---
@@ -348,9 +350,11 @@ Aim for the best quality at the smallest file size.
   on high-density screens (a 1080×1440 post exports as 2160×2880). The file name carries the real pixel
   size. Make the photos inside at 2x too, from the original, not an upscaled working copy.
 
-### Final PDFs open the same way: the BDU opening view
+### Final PDFs: opening view, properties and language
 
-Every final PDF BDU delivers opens like this (Javier, 2 Dec 2026):
+Every final PDF BDU delivers, from any software, opens the same way and carries the same properties.
+
+**Opening view** (Javier, 2 Dec 2026):
 
 | Setting (Acrobat: File → Properties → Initial View) | Value |
 |---|---|
@@ -360,28 +364,68 @@ Every final PDF BDU delivers opens like this (Javier, 2 Dec 2026):
 | Open to page | **1** |
 | Window options | none, except **Show: Document Title** |
 
-And it has a **proper title** in its properties (the window bar shows it, not the file name): the
-document’s real name, taken from the page’s `<title>`, never a file name or “Untitled”.
+**Properties and language** (Joel’s proposal, approved by Javier, 8 Dec 2026):
 
-**This is never a manual step.** The skill’s tools set it on every PDF they write:
+| Property (Acrobat: File → Properties → Description) | Value | Example |
+|---|---|---|
+| Title | A readable product name, never the file name or “Untitled” (the window bar shows it) | Disability Inclusion Invitation |
+| Author | **OCHA** | OCHA |
+| Subject | The product’s full title | International Day of Persons with Disabilities: invitation |
+| Keywords | **OCHA** plus 2–3 topic words | OCHA, disability inclusion, invitation |
+| Language (Advanced → Reading Options) | The main language of the text; for a bilingual product, the main one | `en-US`, `fr-FR`, `es-ES`, `ar` |
+
+They are written twice, in the document info and in the XMP metadata, so every reader shows them.
+Title, subject and keywords come from the product’s own wording, with minor adaptations only. Never
+invent a slogan or a title.
+
+**These properties help accessibility checks, but they don’t make a PDF accessible on their own.** Tags,
+reading order and alt text are separate work, done in the source software.
+
+**This is never a manual step.** The skill’s tools set it all on every PDF they write:
 
 ```bash
 python3 <skill>/scripts/print_pdf.py tools/index.html -o export/<name>.pdf     # HTML → final PDF
-python3 <skill>/scripts/finish_pdf.py export/<name>.pdf [--title "…"]          # any other PDF
+python3 <skill>/scripts/finish_pdf.py export/<name>.pdf --title "…" --subject "…" --keywords "…" --lang en-US
+python3 <skill>/scripts/finish_pdf.py export/<name>.pdf --show                  # what it has now; changes nothing
 ```
 
 - **HTML to PDF:** print with `print_pdf.py`, not Chrome’s print dialog or a bare `--print-to-pdf`
-  (those set only the title). A job’s own build script calls `print_pdf.py`, or `finish_pdf.py` on the
-  PDF it wrote, as its last step.
+  (those set only the title and language). The page’s head gives the rest: `<title>`, `<html lang="en-US">`,
+  `<meta name="subject" content="…">` and `<meta name="keywords" content="…">`. A job’s own build script
+  calls `print_pdf.py`, or `finish_pdf.py` on the PDF it wrote, as its last step.
 - **With an editable .ai:** `export_ai.py … --pdf export/<name>.pdf` writes the final PDF from the
   same layout, finished (see below).
-- **Compressing:** the `ocha-bdu-utilities` compress tool finishes its output too.
-- **A PDF from anywhere else** (InDesign, Canva, Illustrator): run `finish_pdf.py` on it before delivery.
-- The tools stop with a message when the title is missing or is only a file name. Fix the page’s
-  `<title>`, or pass `--title` with the document’s own name. Never make one up.
-- Acrobat honours these settings; Preview and Chrome ignore them, so check in Acrobat
-  (File → Properties → Initial View).
+- **Compressing:** the `ocha-bdu-utilities` compress tool finishes its output too, with the same options.
+- The tools say what is still missing (a title that is only a file name, no subject, no topic keywords, no
+  language) and how to set it. Values not given are kept from the PDF; Author is always set to OCHA.
+- Acrobat honours the opening view; Preview and Chrome ignore it, so check in Acrobat
+  (File → Properties).
 - Needs pikepdf (`python3 -m pip install --user pikepdf`, a minute, no password, Mac and Windows).
+- `scripts/tests/test_finish_pdf.py` checks all of this in saved PDFs, including a Word-style one.
+
+#### Finish this PDF: PDFs from Word, PowerPoint, InDesign, Canva
+
+When someone drops in a PDF exported from other software (“finish this PDF”, “the title shows the file
+name”), or before delivering one:
+
+1. **Read it:** `finish_pdf.py <file> --show` for what it has now, and read the PDF itself for its wording.
+2. **Propose** title, subject, keywords and language, each taken from the product’s own text (its
+   heading, its event name, its language), and **ask the person to confirm or correct them.** Never set
+   values nobody confirmed.
+3. **Set them:** `finish_pdf.py <file> --title "…" --subject "…" --keywords "…" --lang …`. It saves over the
+   file in place, together with the opening view. It first checks, on the saved copy, that nothing else
+   changed (pages, page content, fonts, links, tags) and stops, leaving the file as it was, if anything did.
+4. **Say what was set**, in one line per property.
+
+Where it starts matters:
+
+- **InDesign can set all of this at the source, and should:** File → File Info (title, author, description
+  for the subject, keywords), and in the PDF export settings Advanced → **Display Title: Document
+  Title** and **Language**. The finishing step stays as the safety net for anything
+  missed.
+- **Word and PowerPoint on a Mac leave these properties blank** (or set the file name as the title), so
+  their PDFs always need the finishing step.
+- **Canva** names its PDFs “Untitled design” or the design’s name: always finish them too.
 
 ### Always deliver an editable version
 
@@ -419,9 +463,10 @@ python3 <skill>/scripts/export_ai/export_ai.py chart.svg -o export/<name>.ai
 python3 <skill>/scripts/export_ai/export_ai.py page.html -o <name>.ai --pdf export/<name>.pdf
 ```
 
-`--pdf` also saves the final PDF, printed from the same layout as the .ai and finished with the BDU
-opening view, so the two can’t drift apart. Its title is the page’s `<title>`; an SVG has none, so
-add `--title "…"` with the document’s own name.
+`--pdf` also saves the final PDF, printed from the same layout as the .ai and finished to the BDU
+final-PDF standard (opening view, properties, language), so the two can’t drift apart. Its properties come
+from the page’s head, as with `print_pdf.py`; an SVG has none, so add `--title "…" --subject "…"
+--keywords "…" --lang …` with the document’s own wording.
 
 `<skill>` is the folder this file is in.
 

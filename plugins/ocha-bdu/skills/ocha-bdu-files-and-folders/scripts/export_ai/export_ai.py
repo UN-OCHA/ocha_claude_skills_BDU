@@ -555,15 +555,19 @@ def finish_pdf_module():
     return finish_pdf
 
 
-def save_final_pdf(fp, pdf, dest, title=None):
+def save_final_pdf(fp, pdf, dest, src, a):
     """The PDF Chrome printed for the .ai is the final too: same layout, so the two can't drift.
-    Saved with the BDU opening view."""
+    Saved with the BDU opening view, properties and language (from the options or the page)."""
     dest = os.path.abspath(dest)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    problem = fp.finish(pdf, title, dest)
+    try:
+        missing = fp.finish(pdf, a.title, dest, subject=a.subject, keywords=a.keywords, lang=a.lang, html=src)
+    except RuntimeError as e:   # the .ai is written: report the PDF problem, let the check still run
+        print(f"  WARNING: final PDF not saved: {e}")
+        return
     print(f"PDF: {dest}")
-    if problem:
-        print(f"  WARNING: {problem}. {fp.ADVICE}, and export again.")
+    if missing:
+        print(f"  WARNING: {'; '.join(missing)}. {fp.ADVICE}, and export again.")
 
 
 # -------------------------------------------------------------------------------------- main ---
@@ -573,10 +577,21 @@ def main():
     ap.add_argument("-o", "--output")
     ap.add_argument("--no-check", action="store_true", help="skip the letter-by-letter check")
     ap.add_argument("--pdf", help="also save the final PDF here, from the same layout, with the BDU "
-                                  "opening view (finish_pdf.py; needs pikepdf)")
-    ap.add_argument("--title", help="the final PDF's title (default: the page's <title>; an SVG has none)")
+                                  "opening view, properties and language (finish_pdf.py; needs pikepdf)")
+    ap.add_argument("--title", help="the final PDF’s title (default: the page’s <title>; an SVG has none)")
+    ap.add_argument("--subject", help="the final PDF’s subject: the product’s full title "
+                                      "(default: the page’s <meta name=\"subject\">)")
+    ap.add_argument("--keywords", help="the final PDF’s 2–3 topic words; OCHA is added "
+                                       "(default: the page’s <meta name=\"keywords\">)")
+    ap.add_argument("--lang", help="the final PDF’s language, e.g. en-US (default: the page’s <html lang>; "
+                                   "an SVG has none)")
     a = ap.parse_args()
     fp = finish_pdf_module() if a.pdf else None
+    if fp:
+        try:
+            fp.check_lang(a.lang)   # before the long build, not after it
+        except ValueError as e:
+            fail(str(e))
     src = os.path.abspath(a.input)
     if not os.path.exists(src) or not os.path.getsize(src):
         fail(f"{src} is missing or 0 bytes (a Dropbox online-only file? Make it available offline).")
@@ -623,7 +638,7 @@ def main():
                                            drop=sorted(matched_frames)))
         print(f"AI: {out}")
         if a.pdf:
-            save_final_pdf(fp, pdf, a.pdf, a.title)
+            save_final_pdf(fp, pdf, a.pdf, src, a)
         print("Layers (objects): " + ", ".join(res["layers"]))
         print(f"Text: {len(ok_blocks)} blocks as {len(plans)} text objects"
               + (f"; {res['nested']} imported text fragments inside clipping groups (map labels) replaced"

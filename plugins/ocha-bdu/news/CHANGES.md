@@ -2,6 +2,15 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.8.2
+
+- Final PDFs now carry proper properties: a readable title (not the file name), author OCHA, a subject, keywords and the document language. Claude sets them on every PDF it makes, together with the opening view.
+- New: say “finish this PDF” and drop in a PDF from Word, PowerPoint, InDesign or Canva. Claude proposes the title, subject, keywords and language from the document’s own wording, asks you to confirm, then sets them without changing anything else in the file.
+- Javi recommends: in InDesign, fill in File → File Info and, in the PDF export settings (Advanced), set Display Title to Document Title and pick the Language. Word and PowerPoint on a Mac leave these blank, so always run “finish this PDF” on their PDFs.
+- Claude no longer invents slogans, taglines or headlines in designs: it uses the wording from the brief or the source, and leaves a visible placeholder such as “[headline from client]” when a line is missing. It may still suggest a line in the chat, clearly marked as its own.
+- The layout skill has new defaults for posters, roll-ups and banners: a real title as the heading with logos small in the footer, photos with a hard edge, fewer icons with the labels first, and a light footer instead of a coloured band.
+- Ask Claude which graphic styles BDU has and it shows each one with example pictures. Cut-out now has stills from the SG Awards film.
+
 ## 2026.12.8
 
 - **Spanish numbers (ocha-editorial-style):** Claude now follows the OCHA rules for Spanish figures: point for thousands (600.400), decimal comma (3,2 M), and billions written as thousands of millions (US$4.500 M).

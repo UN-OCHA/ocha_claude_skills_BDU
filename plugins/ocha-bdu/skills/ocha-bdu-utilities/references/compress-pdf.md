@@ -12,10 +12,11 @@ python3 ~/.claude/skills/ocha-bdu-utilities/scripts/compress_pdf.py "input.pdf"
 
 - It writes `input_compressed.pdf` next to the original and never changes the original.
 - It prints the new size and a similarity score per page. Above 45 dB the difference can’t be seen.
-- It also gives the result the BDU opening view (Page Only, Single Page, Fit Page, page 1, title in the
-  window bar: `ocha-bdu-files-and-folders` §5) and checks the title. When the PDF has no proper title
-  (Canva often says “Untitled design”), it warns and prints the command that sets one; add
-  `--title "…"` with the document’s own name.
+- It also finishes the result to the BDU final-PDF standard (`ocha-bdu-files-and-folders` §5): the opening
+  view (Page Only, Single Page, Fit Page, page 1, title in the window bar), the properties (title, author
+  OCHA, subject, keywords) and the language. When something is missing (Canva often says “Untitled
+  design”), it warns and prints the command that sets it; add `--title "…" --subject "…" --keywords "…"
+  --lang …` with the document’s own wording.
 - Needs pikepdf and Pillow to compress, plus PyMuPDF and numpy for the similarity score
   (`pip install pikepdf pillow pymupdf numpy` if missing).
 - The same script runs inside the Copilot “Compress PDF” agent (BDU `copilot_agents/compress_pdf`), which

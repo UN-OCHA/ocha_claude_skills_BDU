@@ -14,15 +14,23 @@ description: >
 
 # OCHA BDU graphic styles
 
+> **No invented copy.** Never put a slogan, tagline, headline or any other line in a design that isn’t in the brief or the source material. A strong idea may be suggested to the BDU designer in the chat, marked as yours, but never added by default. Full rule: `ocha-bdu-editorial-style` → Non-negotiables.
+
 A named style is a whole look with a recipe, so anyone can ask for it by name and get the same result. Each one
 below says what it is, where to start, the rules that came from real feedback, and what it can’t do yet.
 
 These are defaults, not laws. The designer can set any rule aside for a job; say which and why.
 
-| Style | Feel | Good for | Starter |
-|---|---|---|---|
-| **Newsprint** | Sober, editorial, “in the news” | Explainers, process diagrams, one-pagers, social cards that must feel serious | `templates/newsprint/` |
-| **Cut-out** | Tactile, crafted, a bit playful | Voice-led films and data stories | `ocha-bdu-animation` → `templates/cutout/` |
+| Style | Feel | Good for | Starter | Example images |
+|---|---|---|---|---|
+| **Newsprint** | Sober, editorial, “in the news” | Explainers, process diagrams, one-pagers, social cards that must feel serious | `templates/newsprint/` | `templates/newsprint/newsprint_example_drf_platform.png` (DRF Platform diagram, Nov 2026) |
+| **Cut-out** | Tactile, crafted, a bit playful | Voice-led films, data stories, posters and cards | `ocha-bdu-animation` → `templates/cutout/` | `examples/cutout/cutout_sg_awards_2026_still_1.jpg` to `_3.jpg` (stills from the SG Awards 2026 Dataviz film) |
+
+**Show the catalogue, not just the names** (Javier, 8 Dec 2026). When someone asks which graphic styles BDU
+has, what a style looks like, or which to choose, show each style’s name with its example images from the table:
+open the images to look at them yourself, then put them in front of the person (send them as files where the app
+allows it, otherwise give each image’s full path as a link), each under its style name, with one line on its feel
+and what it’s good for. Then ask which one fits the job.
 
 ---
 
@@ -117,6 +125,8 @@ black label strips, torn and scorched edges for conflict content. Newsprint grew
 
 When a job produces a look worth repeating, add it here: a short section (feel, references, recipe, rules learned,
 limits), a `references/<style>.md` with the values, and the job’s cleaned template under `templates/<style>/`.
+Add one to three example images under `examples/<style>/` (or point to the template’s own example) and list them
+in the table above, so the catalogue shows the new style too.
 
 ## Saving and naming files
 
