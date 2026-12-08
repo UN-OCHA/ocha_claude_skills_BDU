@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.8
+
+- **Spanish numbers (ocha-editorial-style):** Claude now follows the OCHA rules for Spanish figures: point for thousands (600.400), decimal comma (3,2 M), and billions written as thousands of millions (US$4.500 M).
+
 ## 2026.12.7.2
 
 - Humanitarian Icons: Claude now gives the right licence. The icons are public domain: anyone can copy, change and share them without asking, and credit to OCHA is welcome but not required. (It used to say a credit was required.)

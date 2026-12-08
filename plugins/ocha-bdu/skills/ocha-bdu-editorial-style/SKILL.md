@@ -157,6 +157,10 @@ Three-way distinction the guide is strict about:
 
 Number formats, capitals and general terms for French OCHA products: `references/french.md`.
 
+## Spanish
+
+Number formats for Spanish OCHA products: `references/spanish.md`.
+
 ## When the answer isn't here
 
 First check **Updates since the 3rd edition** at the top of this file — the PDF is
