@@ -46,6 +46,19 @@ paper with no strip. Labels: Roboto Bold 8 pt, white on a black strip (`.w`). Ex
   filter) so it looks hand-swiped. One or two per graphic.
 - Events: a black eight-point blast on the edge of the thing it hits.
 
+## Photos: black and white, or colour
+
+Offer both options; the designer chooses.
+
+| Option | Treatment |
+|---|---|
+| Black and white | `filter: grayscale(1) contrast(1.05)`, `mix-blend-mode: multiply`, so the paper shows through the whites. |
+| Colour | `filter: saturate(0.8) sepia(0.08) contrast(1.02)`, `mix-blend-mode: multiply`, so it reads as printed ink on the cream paper. Keep the faces’ skin tones natural; if they shift, lower the sepia first. |
+
+Both: the photo sits on a paper piece (the cut edge and hard shadow, as above) or straight on the ground, never
+rotated. The grain and crumple layers run over it like the rest of the page. Starting values: adjust by eye at
+full size and in a close crop.
+
 ## The process that worked (first job, 24 Nov 2026)
 
 1. Start from the sketch and the source wording, flat OCHA version first; agree the flow.

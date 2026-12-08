@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.8.3
+
+- Newsprint style: photos can now be in colour as well as black and white. Claude offers both and you choose; colour photos look printed onto the paper, with slightly muted colour and the paper grain over them.
+
 ## 2026.12.8.2
 
 - Final PDFs now carry proper properties: a readable title (not the file name), author OCHA, a subject, keywords and the document language. Claude sets them on every PDF it makes, together with the opening view.

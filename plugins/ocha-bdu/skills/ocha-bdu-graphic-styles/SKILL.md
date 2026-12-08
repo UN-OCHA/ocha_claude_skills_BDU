@@ -88,7 +88,14 @@ For photos, engravings, old charts, maps and diagrams, use the **Public Domain I
 needed**. Check the image page’s rights line (“Public Domain Worldwide” or “Not in Copyright”) before using it.
 Mostly black and white, so it sits naturally on newsprint.
 
-- Use black-and-white photo cut-outs or faint details blended into the ground.
+**Photos come in two options: black and white, or colour** (Javier, 8 Dec 2026). Offer both every time and let
+the designer choose; don’t default silently to black and white.
+- **Black and white:** photo cut-outs or faint details blended into the ground. Archive material and any photo
+  that should read as history or context.
+- **Colour:** for OCHA’s own photos of people and places today, where the colour carries the story. Printed onto
+  the paper, not pasted on top: multiply blend onto the ground, colour slightly muted so it sits with the cream and
+  the OCHA orange marker, and the grain runs over it like the rest of the page. Values: `references/newsprint.md`
+  → Photos.
 - Search by tag (`/galleries/tags/<tag>`): graphs, charts, statistics, mathematics, maps, weather, money, finance.
   The gallery loads its images with JavaScript, so browse it in a browser; the full image is on each image page.
 - Avoid images of death, plague counts, victims or suffering behind humanitarian content (the 1665 bills of
