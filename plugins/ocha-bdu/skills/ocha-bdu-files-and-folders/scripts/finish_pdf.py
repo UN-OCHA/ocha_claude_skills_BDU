@@ -121,7 +121,9 @@ def reachable(pdf):
             children = obj
         else:
             yield obj
-            children = obj.values()
+            # keys() + [k], not .values(): pikepdf 9.x has no .values() on dictionaries or streams,
+            # and colleagues may have any version (crashed for Joel on 9.11, 9 Dec 2026). Tested on 9.11 and 10.18.
+            children = [obj[k] for k in obj.keys()]
         stack.extend(v for v in children if isinstance(v, containers))
 
 

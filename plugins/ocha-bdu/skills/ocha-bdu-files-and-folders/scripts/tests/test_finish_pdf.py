@@ -14,6 +14,10 @@ Checks the saved PDFs themselves, as a reader would find them (Dec 2026):
   - a password-protected PDF keeps its protection; an /OpenAction dictionary doesn't break --show;
   - an HTML page printed with print_pdf.py takes its properties from <title>, <meta> and <html lang>.
 Needs pikepdf; the last check also needs Google Chrome. Exits non-zero on any failure.
+
+Colleagues have different pikepdf versions. After changing finish_pdf.py, run these tests (and
+export_ai/tests/test_map_labels.py) with pikepdf 9.11 in a throwaway venv as well as the current one:
+9.x lacks some calls 10.x has (.values() crashed Joel’s export on 9 Dec 2026).
 """
 import hashlib
 import io

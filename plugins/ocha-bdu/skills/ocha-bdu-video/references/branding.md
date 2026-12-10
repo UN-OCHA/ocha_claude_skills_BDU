@@ -181,7 +181,9 @@ their own captions:
   the logo** — all cues end by `footage_end`.
 - **Location strip = the pin locator.** Top-left, animated in and out, place over date. Numbers
   in `browser/brand-pin.json`, logic in `engine/pin_locator.py`. Place-only is fine; date-only
-  is not (it is dropped). RTL moves it to the top-RIGHT and the logo watermark takes the corner
+  is not (it is dropped). Each line is centred in its band by capital height, so a place-only
+  pin reads centred with or without descenders. Size: place 38 px, date 27 px on every 1080
+  format, off the frame’s short side (both since web app 2026.0.42, plugin 2026.0.56). RTL moves it to the top-RIGHT and the logo watermark takes the corner
   it vacates. [[ocha-pin-locator]]
   **Pin colour: red (`#ED1847`) by default.** Switch to blue (`#004987`) only when red clashes
   with the footage — and let the user make that call rather than switching silently.

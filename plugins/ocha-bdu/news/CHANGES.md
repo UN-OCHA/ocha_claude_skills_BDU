@@ -2,6 +2,11 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.10
+
+- Fixed: the PDF step of the editable .ai export (and “finish this PDF”) crashed on computers with an older version of the PDF tool (pikepdf 9). It now works with old and new versions, so there’s nothing to update by hand.
+- Javi recommends: if you made a temporary patched copy of the export script to get around this crash, delete it once your skills have updated.
+
 ## 2026.12.8.3
 
 - Newsprint style: photos can now be in colour as well as black and white. Claude offers both and you choose; colour photos look printed onto the paper, with slightly muted colour and the paper grain over them.
