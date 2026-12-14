@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.14
+
+- Office templates: Word templates (the generic OCHA ones and the Situation Report) stay in Arial with no embedded fonts, because Word files are shared and edited online, where embedded fonts get swapped. PowerPoint uses Roboto, embedded in the file. Claude now follows this when it makes or edits a template.
+
 ## 2026.12.10
 
 - Fixed: the PDF step of the editable .ai export (and “finish this PDF”) crashed on computers with an older version of the PDF tool (pikepdf 9). It now works with old and new versions, so there’s nothing to update by hand.

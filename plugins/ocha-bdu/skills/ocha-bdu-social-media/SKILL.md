@@ -192,7 +192,7 @@ Full click-by-click instructions: `references/chrome-only-steps.md`. Summary —
 - **Guides:** 12 columns, 24 px gap, 72 px margin; 1 row with 72 px margin.
 - **Video-ready:** Dissolve **0.5 s** between all pages, **4 s** per page, **no animations** on any page
   or element (carousels are sometimes posted as video).
-- **Inter** at the right weights (§5); photo credits stay in Roboto Condensed.
+- **Inter** at the right weights (§5), for everything: credits, footnotes and quote attributions too.
 - **Animation panel trap:** the Animate panel covers the first page thumbnails. Close the panel before
   clicking a thumbnail, or the click lands on “Apply to all pages” and animates every page.
 
@@ -207,17 +207,20 @@ Before Chrome: close any open connector edit on that design. Never type with the
 - Top-aligned slides: headline capitals start on 140. Bottom-aligned slides: the last line's baseline sits on 1271.
 - **56 px** from a headline baseline to the top of the text below (or text baseline to headline capitals);
   **40 px** from the blue kicker to the cover headline.
-- Photo credit baseline on the **1368** margin (credit box top 1350).
+- Photo credit baseline on the **1368** margin (credit box top 1352).
 - Inter offsets for placing boxes: Black 96 lh 1.0 → capitals start 21 px below the box top, baseline 24 px
   above the box bottom (104: 23 / 26). 40 px lh 1.35 → letters start 8 px down, baseline 10 px up.
-  Roboto Condensed 20 → baseline 6 px above the box bottom. Check by exporting PNG and measuring.
+  Inter Regular 16 lh 1.4 (credit) → box about 19 px high, capitals start 4 px down, baseline 3 px above the
+  box bottom. Check by exporting PNG and measuring.
 
 **Grid** (1080×1440): 72 px margins all round; 12 columns of 56 px with 24 px gutters — column starts
 72, 152, 232 … 952; a span of *n* columns is `80n − 24` px wide. Every position and gap on a **4 px scale**.
 Place elements by what is *visible*: the kicker’s blue background sits inside a padded frame (in the
 template: kicker text box at left 80, so the blue edge lands on the 72 px margin).
 
-**Type — Inter, credits in Roboto Condensed.** Rounded sizes only.
+**Type — Inter for everything** (Javier, 14 Dec 2026): titles, text, labels, quote attributions, footnotes
+and photo credits. No Roboto Condensed on social media; designs made before this date stay as they are.
+Rounded sizes only.
 
 | Role | Size | Font / weight | Line height |
 |---|---|---|---|
@@ -227,8 +230,8 @@ template: kicker text box at left 80, so the blue edge lands on the 72 px margin
 | Intro line (completes the figure or headline) | 56 | Inter SemiBold | 1.2 |
 | Supporting text, lead lines, list items | 40 | Inter SemiBold | 1.35 |
 | Quote | 40 | Inter Black, italic, sentence case | 1.35 |
-| Quote attribution | 32 | Roboto Condensed Regular | 1.2 |
-| Photo credit (last slide only) | 20 | Roboto Condensed Regular, not italic, on a pill | 1.35 |
+| Quote attribution | 32 name, 24 role, 20 place and date | Inter Bold (name), Inter Regular (role, place and date) | 1.4 |
+| Photo credit (last slide only) | 16 | Inter Regular, not italic, on a pill | 1.4 |
 
 - **Lettering fonts are allowed on social media** (Javier, 11 Nov 2026). On social, a big headline or a
   key figure can be treated as a graphic, as art, so a lettering font may replace Inter Black there.
@@ -240,7 +243,8 @@ template: kicker text box at left 80, so the blue edge lands on the 72 px margin
   edit the file have: in Canva for Canva jobs, installed or on Adobe Fonts for `.ai` jobs. Propose two or
   three with a preview on the real slide before using one.
 - **Clearly different scales** (Javier, 27 Oct 2026; intro added 18 Nov 2026): 104/96 headlines, 56 intro,
-  40 text, 32 labels, 20 credit — nothing in between. Snap any other size to the nearest of these.
+  40 text, 32 labels, 16 credit — nothing in between (24 and 20 only inside a quote attribution). Snap any
+  other size to the nearest of these.
 - **One sentence across two sizes:** small text sets up the point, large text delivers it. The key point
   always goes in the large text. Both start on the same left edge. Headlines stay in capitals, including
   when the sentence continues from the small text — no mixed capitals and sentence case, no lowercase start.
@@ -267,10 +271,10 @@ template: kicker text box at left 80, so the blue edge lands on the 72 px margin
   WFP/First Last”. When a job needs credits per slide (Javier, 29 Oct 2026), each slide gets its own photo’s
   credit in the same pill and position.
   **Credit placement** (Javier, 19 Nov 2026): a bottom corner, its bottom edge on the bottom margin (box top
-  ≈1348–1350). Often the corner opposite the text (bottom right, right-aligned, when the text is at the
+  ≈1352). Often the corner opposite the text (bottom right, right-aligned, when the text is at the
   top), but not always.
   Build it as the credit text’s own **Background** effect (black, roundness 65, spread 50, transparency 50)
-  so the pill resizes with the text — not a separate shape. Text box top 1350, left 80 (the pill edge then
+  so the pill resizes with the text — not a separate shape. Text box top 1352, left 80 (the pill edge then
   lands on the 72 margin). Text ends **≥ 48 px** above the pill.
 - **OCHA logo on slide 1 only** (bottom, on the margin).
 - **Country label** (Cover B): a pill in the post’s **theme colour**, picked by the designer:

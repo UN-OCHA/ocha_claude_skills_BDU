@@ -47,7 +47,8 @@ repeat on every page, then reopen the panel on each page to confirm nothing is s
 
 ## Font and weight
 
-Social media uses **Inter**; photo credits stay in Roboto Condensed (Javier, 19 Oct 2026).
+Social media uses **Inter** for everything, photo credits and quote attributions included (Javier, 14 Dec 2026).
+Older designs and copies of them may still carry Roboto Condensed credits: change them to Inter Regular.
 
 1. Select the text box, then click the font selector (accessibility label “Toggle font selector, current font: …”).
 2. Click “Show the font styles for Inter”.

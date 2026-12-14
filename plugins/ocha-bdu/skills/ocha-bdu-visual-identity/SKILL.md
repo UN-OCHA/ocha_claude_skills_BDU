@@ -105,10 +105,19 @@ accent sits in the middle slot (step 4 or 5 depending on the ramp).
 | **Infographics** (space-tight) | **Roboto Condensed** | — | Infographics, and long headlines where it keeps a title to fewer lines. Not for body text. |
 | **Code / credits / captions** | **Roboto Mono** | — | — |
 | **Display / headings (optional)** | **Roboto Slab** | — | Slab variant for headings when a distinct heading style is needed. |
-| **Social media** | **Inter** (titles and text), **Roboto Condensed** (photo credits) | — | Replaces Montserrat and Raleway (Javier, 27 October 2026). Sizes and weights: `ocha-bdu-social-media` §5. |
+| **Social media** | **Inter** for everything: titles, text, quote attributions, footnotes and photo credits | — | Replaces Montserrat and Raleway (Javier, 27 October 2026); credits moved from Roboto Condensed to Inter on 14 December 2026. Sizes and weights: `ocha-bdu-social-media` §5. |
 | **Arabic** | **Almarai** (titles and display), **Noto Sans Arabic** (body and longer text) | — | Adobe USA/EU mis-renders Arabic — use the conversion tool referenced on brand.unocha.org. Both fonts are on Google Fonts (Noto Kufi Arabic and Dubai were dropped from the 2026 hierarchy). |
 | **Chinese** | **Noto Sans CJK SC** | — | — |
 | **Russian** | **Noto Sans** | — | — |
+
+### Office templates: Word in Arial, PowerPoint in Roboto embedded (Javier, 14 December 2026)
+
+- **Word** (the generic OCHA Word templates, the Situation Report): **Arial**, no embedded fonts.
+  Word files are shared and edited online by many people. Word on the web and some Word versions
+  ignore embedded fonts and swap in another one, and embedding makes every file heavy. Another
+  Word template may need Roboto embedded: decide case by case.
+- **PowerPoint**: **Roboto, embedded** in the file. Decks are rarely edited online together, so
+  embedding keeps the brand font reliably.
 
 ### Do NOT use
 - **Arial Narrow** — licensed with MS Office only, not universal.
