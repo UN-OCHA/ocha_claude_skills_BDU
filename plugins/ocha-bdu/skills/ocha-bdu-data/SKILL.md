@@ -278,14 +278,16 @@ by plan and donor; the hubs track what CERF and the CBPFs allocated. Don’t add
 
 ## Where else the FTS client lives
 
-Two projects carry their own copy of the FTS client and must stay self-contained. This skill’s copy
-is canonical; if you fix the client, update all three.
+This skill’s `scripts/ocha_fts_pbi.py` is the one copy of the dashboard reader.
 
-- `~/OCHA DMU Dropbox/<your-name>/Projects/2026/UNGA81/UNGA81_87M_Event/tooling/data_pipeline/`
-  — the 87 Million Lives figures workbook. OCHA BDU internal content: only the BDU can open it. For more information, contact ochavisual@un.org.
 - `UN-OCHA/fts_funding_data_BDU` (GitHub; `gho-prioritized-tracker-BDU` until 25 Nov 2026) — the daily
   GitHub Action that publishes the FTS figures as data files (prioritized CSVs for Datawrapper, and
-  the tables behind the FTS funding agent in Copilot).
+  the tables behind the FTS funding agent in Copilot). It has no copy of its own since 15 Dec 2026:
+  each run fetches `ocha_fts_pbi.py` from this skill in the published plugin repository. A fix
+  published here reaches it the next morning. Don’t move or rename the file, or change its public
+  functions, without updating that repository in the same change.
+- `~/OCHA DMU Dropbox/<your-name>/Projects/2026/UNGA81/UNGA81_87M_Event/tooling/data_pipeline/`
+  — the 87 Million Lives figures workbook still keeps its own copy (last updated 18 Nov 2026, before the format change). OCHA BDU internal content: only the BDU can open it. For more information, contact ochavisual@un.org.
 
 <!-- bdu-suggest-change:start -->
 **Suggesting a change to this skill.** If the person corrects you or states a rule that would apply to other jobs too, or you find this skill is wrong or missing something, say so once, at the end of your reply. Don’t do this for changes that only concern the current job, and don’t edit the skill yourself, because the next update would overwrite it. Leave out anything confidential from the job. Say:

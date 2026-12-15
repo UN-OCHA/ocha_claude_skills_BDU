@@ -27,7 +27,16 @@ also published the *resolved* query (all filters merged in), which we replayed v
 now does so only for two pages, so `build_query` rebuilds it the way the Power BI client does.
 A stored query, where one exists, is still preferred.
 
+Since ~10 Dec 2026 the report is published in the PBIR ("enhanced") format; `_sections`
+reads either format into the same shape, so nothing downstream depends on which one it is.
+
 Responses come back as DSR (a compressed row format). `decode_dsr` unpacks it.
+
+Shared file: this module is also what the daily GHO tracker (UN-OCHA/fts_funding_data_BDU)
+runs. Its workflow checks this exact file out of the public plugin repository, so a change
+here reaches the tracker the next morning. Keep the public functions' names and return shapes
+stable (fetch_model, list_pages, list_visuals, run_visual, to_number, PowerBIError), or
+update that repository in the same change.
 
 No third-party dependencies — Python 3.10+ standard library only, so this can run in a
 GitHub Action without a requirements file.
@@ -139,6 +148,164 @@ def fetch_model(force: bool = False) -> dict:
     return slim
 
 
+# --------------------------------------------------------------------------------------
+# PBIR ("enhanced report format") reader
+# --------------------------------------------------------------------------------------
+# Around 10 Dec 2026 the FTS team republished the report in Power BI's PBIR format. The old
+# `exploration.sections` then carry only each visual's position; the real definitions sit in
+# `exploration.explorationContent.explorationDocument`, a JSON string holding the report,
+# its pages and one visual.json per visual. The functions below translate that document into
+# the old section shape, so slimming, build_query and run_visual stay format-agnostic.
+# Checked on 15 Dec 2026: all 34 queries on the 87 Days page come out identical to the ones
+# built from the old format (18 Nov cache), apart from filter Annotations, which are metadata.
+
+
+def _pbir_entities(node, entities: dict) -> None:
+    """Collect the tables a PBIR field refers to by name (SourceRef.Entity), in order."""
+    if isinstance(node, dict):
+        ref = node.get("SourceRef")
+        if isinstance(ref, dict) and "Entity" in ref and "Source" not in ref:
+            entities.setdefault(ref["Entity"], None)
+        if "Subquery" in node:
+            return  # a subquery declares its own sources
+        for value in node.values():
+            _pbir_entities(value, entities)
+    elif isinstance(node, list):
+        for value in node:
+            _pbir_entities(value, entities)
+
+
+def _pbir_aliases(entities) -> dict:
+    """Give each table a short alias, as a prototype query's From list does (d, d1, f…)."""
+    aliases, used = {}, set()
+    for entity in entities:
+        base = (entity[:1] or "t").lower()
+        alias, n = base, 1
+        while alias in used:
+            alias = f"{base}{n}"
+            n += 1
+        used.add(alias)
+        aliases[entity] = alias
+    return aliases
+
+
+def _pbir_to_source(node, aliases: dict):
+    """Rewrite SourceRef {Entity: table} to SourceRef {Source: alias}. Subqueries are kept."""
+    if isinstance(node, dict):
+        if "Subquery" in node:
+            return node
+        ref = node.get("SourceRef")
+        if isinstance(ref, dict) and "Entity" in ref and "Source" not in ref:
+            node = {**node, "SourceRef": {"Source": aliases[ref["Entity"]]}}
+        return {key: _pbir_to_source(value, aliases) for key, value in node.items()}
+    if isinstance(node, list):
+        return [_pbir_to_source(value, aliases) for value in node]
+    return node
+
+
+def _pbir_visual(content: dict) -> tuple[dict, list]:
+    """One PBIR visual.json -> (old-format visual config, the visual container's filters)."""
+    visual = content.get("visual") or {}
+    query = visual.get("query") or {}
+    projections, fields = {}, []
+    for role, block in (query.get("queryState") or {}).items():
+        refs = []
+        for proj in block.get("projections") or []:
+            ref = {"queryRef": proj["queryRef"]}
+            if "active" in proj:
+                ref["active"] = proj["active"]
+            refs.append(ref)
+            fields.append((proj["queryRef"], proj["field"], proj.get("nativeQueryRef")))
+        projections[role] = refs
+
+    single = {"visualType": visual.get("visualType")}
+    if fields:
+        sorts = (query.get("sortDefinition") or {}).get("sort") or []
+        entities: dict = {}
+        for _ref, field, _native in fields:
+            _pbir_entities(field, entities)
+        for sort in sorts:
+            _pbir_entities(sort.get("field"), entities)
+        aliases = _pbir_aliases(entities)
+        select, seen = [], set()
+        for ref, field, native in fields:
+            if ref in seen:  # a field used in two roles is selected once
+                continue
+            seen.add(ref)
+            item = {**_pbir_to_source(field, aliases), "Name": ref}
+            if native:
+                # Load-bearing: this is the column header the report shows ("Plan Name",
+                # "GHO Funding (Prioritized)"). Without it the rows come back keyed by the
+                # internal measure names and every caller that reads a column by header breaks.
+                item["NativeReferenceName"] = native
+            select.append(item)
+        proto = {
+            "Version": 2,
+            "From": [{"Name": alias, "Entity": entity, "Type": 0} for entity, alias in aliases.items()],
+            "Select": select,
+        }
+        if sorts:
+            proto["OrderBy"] = [
+                {
+                    "Direction": 2 if sort.get("direction") == "Descending" else 1,
+                    "Expression": _pbir_to_source(sort["field"], aliases),
+                }
+                for sort in sorts
+            ]
+        single["prototypeQuery"] = proto
+        single["projections"] = projections
+
+    # The title sits inside `visual` in the files the report serves; the PBIR schema also allows
+    # it beside `visual`, so read both. Without it every visual is listed by its type only and
+    # `fts.py find` can't search by title.
+    container_objects = visual.get("visualContainerObjects") or content.get("visualContainerObjects") or {}
+    if "title" in container_objects:
+        single["vcObjects"] = {"title": container_objects["title"]}
+    if visual.get("visualType") == "slicer" and "general" in (visual.get("objects") or {}):
+        single["objects"] = {"general": visual["objects"]["general"]}
+    config = {"name": content.get("name"), "singleVisual": single}
+    return config, (content.get("filterConfig") or {}).get("filters") or []
+
+
+def _pbir_sections(exploration: dict) -> tuple[list, list]:
+    """The PBIR document as old-format sections, plus the report-level filters."""
+    doc = json.loads(exploration["explorationContent"]["explorationDocument"])
+    report_filters = (doc["report"]["content"].get("filterConfig") or {}).get("filters") or []
+    sections = []
+    for page in doc["pages"]["pages"]:
+        page_content = page["content"]
+        containers = []
+        for container in page.get("visualContainers") or []:
+            config, filters = _pbir_visual(container["content"])
+            entry = {"config": json.dumps(config)}
+            if filters:
+                entry["filters"] = filters
+            containers.append(entry)
+        sections.append(
+            {
+                "name": page_content["name"],
+                "displayName": page_content.get("displayName"),
+                "filters": (page_content.get("filterConfig") or {}).get("filters") or None,
+                "visualContainers": containers,
+            }
+        )
+    return sections, report_filters
+
+
+def _sections(exploration: dict) -> tuple[list, object]:
+    """The report's pages in the old section shape, whichever format it is published in."""
+    sections = exploration.get("sections") or []
+    if sections and all("name" in s for s in sections):
+        return sections, exploration.get("filters")
+    if exploration.get("explorationContent"):
+        return _pbir_sections(exploration)
+    raise PowerBIError(
+        "The report definition is in a format this reader does not know: its pages have no "
+        "names and there is no PBIR document. The FTS dashboard was probably republished in "
+        "a new format; see 'Report format' in reference/fts_decoding.md of the ocha-bdu-data skill."
+    )
+
+
 def _slim_model(model: dict) -> dict:
     """Strip the response to what we actually query with.
 
@@ -147,8 +314,9 @@ def _slim_model(model: dict) -> dict:
     its definition needed to build one (see build_query): the prototype query, the field
     roles, the title, slicer selections and filters. Plus each page's and the report's filters.
     """
+    raw_sections, report_filters = _sections(model["exploration"])
     sections = []
-    for section in model["exploration"]["sections"]:
+    for section in raw_sections:
         containers = section.get("visualContainers") or []
         kept = []
         for c in containers:
@@ -186,7 +354,7 @@ def _slim_model(model: dict) -> dict:
         "exploration": {
             "id": model["exploration"].get("id"),
             "reportId": model["exploration"]["reportId"],
-            "filters": model["exploration"].get("filters"),
+            "filters": report_filters,
             "sections": sections,
         },
     }

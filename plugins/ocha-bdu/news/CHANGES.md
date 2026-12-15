@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.15
+
+- FTS dashboard figures work again: the FTS team changed how their Power BI dashboard is published around 10 December, and asking Claude for figures from it (funding, coverage, donors, plans) stopped working. Fixed.
+
 ## 2026.12.14
 
 - Office templates: Word templates (the generic OCHA ones and the Situation Report) stay in Arial with no embedded fonts, because Word files are shared and edited online, where embedded fonts get swapped. PowerPoint uses Roboto, embedded in the file. Claude now follows this when it makes or edits a template.

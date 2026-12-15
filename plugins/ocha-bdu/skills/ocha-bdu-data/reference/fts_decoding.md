@@ -57,6 +57,27 @@ the value is an integer, it is an index into `ValueDicts[DN]`.
 7. **Gzip.** Both endpoints return gzip whether asked or not. `modelsAndExploration` is a
    **GET** — a POST returns 405.
 
+## Report format
+
+Since about 10 Dec 2026 the report is published in Power BI’s **PBIR** (“enhanced report format”).
+`exploration.sections[]` then hold only each visual’s position (no page `name`, no `config`); the
+definitions are in `exploration.explorationContent.explorationDocument`, a JSON string:
+
+- `report.content.filterConfig.filters` — the report filters;
+- `pages.pages[]` — each with `content` (`name`, `displayName`, `filterConfig.filters`) and
+  `visualContainers[]`, each `{filePath, content}` where `content` is the visual.json;
+- in a visual.json: `visual.visualType`, `visual.query.queryState.<Role>.projections[]` (`field`,
+  `queryRef`, `nativeQueryRef` = the column header, `active`), `visual.query.sortDefinition`,
+  `visual.objects` (slicer selections), `visual.visualContainerObjects.title`, and the visual’s own
+  `filterConfig.filters`. Fields name their table (`SourceRef.Entity`) instead of an alias.
+  Filters use `field` where the old format had `expression`; the `filter` part is unchanged.
+
+`_sections` translates that document into the old section shape (aliases, a `prototypeQuery`,
+`projections`), so everything below works on either format. Checked on 15 Dec 2026 against the
+18 Nov copy of the old format: all 1,220 queries built from both are the same, apart from field
+order and filter `Annotations`. If the reader stops with “a format this reader does not know”,
+the report was republished again: save the raw `modelsAndExploration` response and compare.
+
 ## Finding the query for a visual
 
 `modelsAndExploration → exploration.sections[] → visualContainers[]`. Each container's
