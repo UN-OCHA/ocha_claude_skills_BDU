@@ -153,6 +153,8 @@ vanish into the page. An image with any other background gets no border (`hasBor
 **Dividers:** change the style with `update_block_settings(id, {"style": "Dashed"})` only — touching
 `isLine` 500s. House convention (Javier, 8 Oct 2026): **dashed** between subsections inside a section,
 **solid** between the page's main sections.
+**Every new section on a page ends with a solid divider before the next section** (Javier, 15 Dec 2026).
+Add it in the same change, never later: a new section without its line is not finished.
 
 **Showing a font: use the Font preview block, not Frontify’s old `typostyles` / `typofonts` blocks.** It shows the live font with every weight, and links to its Google Fonts page. Pages built before May 2026 may still have the old ones. To swap: `create_reference(source_id, target_section_id=…, after_section_element_id=…)` from the matching block on the Fonts page (Roboto `12103432`, Roboto Condensed `12107638`, Roboto Slab `12107636`, Roboto Mono `12107637`, Crimson Pro `12107635`), then `delete_block` on the old one. A reference stays in step with the Fonts page, but can only be removed in the editor, so show the plan first. For a different setup on one page, `copy_block` a Font preview block and change `googleFontsUrl`, `weights` and `showItalic` with `update_block_settings` (rehearsed 2 Nov 2026). Old blocks can hold sizes and sample text the new one doesn’t show: point those out before deleting.
 

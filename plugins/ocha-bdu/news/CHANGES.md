@@ -2,6 +2,11 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.15.2
+
+- Videos: the location strip (the pin with the place and date) is smaller and now the same size on square, vertical and horizontal videos, in both the QuickVid web app and the Premiere plugin.
+- Brand site: when Claude adds a new section to a brand site page, it now always adds the solid line that separates it from the next section.
+
 ## 2026.12.15
 
 - FTS dashboard figures work again: the FTS team changed how their Power BI dashboard is published around 10 December, and asking Claude for figures from it (funding, coverage, donors, plans) stopped working. Fixed.
