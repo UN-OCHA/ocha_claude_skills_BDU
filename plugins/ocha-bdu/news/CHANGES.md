@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.15.3
+
+- Social media: headings (headlines, cover lines, kickers) no longer end with a full stop. Supporting text keeps its normal punctuation.
+
 ## 2026.12.15.2
 
 - Videos: the location strip (the pin with the place and date) is smaller and now the same size on square, vertical and horizontal videos, in both the QuickVid web app and the Premiere plugin.

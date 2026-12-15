@@ -248,6 +248,9 @@ Rounded sizes only.
 - **One sentence across two sizes:** small text sets up the point, large text delivers it. The key point
   always goes in the large text. Both start on the same left edge. Headlines stay in capitals, including
   when the sentence continues from the small text — no mixed capitals and sentence case, no lowercase start.
+- **No full stop at the end of headings** (Javier, 15 Dec 2026). Headlines, cover lines, kickers and
+  closing headings end without a full stop, even when the source copy has one. Question and exclamation
+  marks stay. Supporting text keeps its normal punctuation.
 - **Title – intro – body** (Javier, 18 Nov 2026). Figure slides can use three levels: the figure as title
   (96, Inter Black), an intro line that completes it (56, SemiBold), set close under the title, then the
   body (40, SemiBold), 32 px below the intro. The intro carries the meaning of the figure (“18.3 MILLION /

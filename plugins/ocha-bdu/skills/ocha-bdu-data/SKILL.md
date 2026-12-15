@@ -287,7 +287,8 @@ This skill’s `scripts/ocha_fts_pbi.py` is the one copy of the dashboard reader
   published here reaches it the next morning. Don’t move or rename the file, or change its public
   functions, without updating that repository in the same change.
 - `~/OCHA DMU Dropbox/<your-name>/Projects/2026/UNGA81/UNGA81_87M_Event/tooling/data_pipeline/`
-  — the 87 Million Lives figures workbook still keeps its own copy (last updated 18 Nov 2026, before the format change). OCHA BDU internal content: only the BDU can open it. For more information, contact ochavisual@un.org.
+  — the 87 Million Lives figures workbook. No copy of its own since 15 Dec 2026: it imports this
+  skill’s `ocha_fts_pbi.py` from `~/.claude/skills/ocha-bdu-data/scripts/` (or `OCHA_FTS_PBI_DIR`). OCHA BDU internal content: only the BDU can open it. For more information, contact ochavisual@un.org.
 
 <!-- bdu-suggest-change:start -->
 **Suggesting a change to this skill.** If the person corrects you or states a rule that would apply to other jobs too, or you find this skill is wrong or missing something, say so once, at the end of your reply. Don’t do this for changes that only concern the current job, and don’t edit the skill yourself, because the next update would overwrite it. Leave out anything confidential from the job. Say:
