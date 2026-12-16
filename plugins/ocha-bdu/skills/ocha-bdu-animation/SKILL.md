@@ -7,7 +7,9 @@ description: >
   asks to "animate" something, make a "motion graphic", an "animated chart" or "data
   animation", a "looping video for screens", an "explainer" or "top donors / funding"
   film, to "make this move", "add transitions", "fix the easing", "it looks jumpy / not
-  smooth", "the exit looks odd", or to render an HTML/CSS animation to MP4. Also the named
+  smooth", "the exit looks odd", or to render an HTML/CSS animation to MP4. Also the ICON MORPH:
+  OCHA icons that come apart into one another in a loop ("morph the icons", "icons morphing",
+  "like the 2018 funding update video", "animated icon loop"). Also the named
   animation style CUT-OUT — "cut-out", "the cut-out style", "paper cut-out", "stop-motion
   paper", "like the SG Awards Dataviz animation", an animated explainer with a voiceover —
   with its whole process (script, style inspiration, storyboard, voice, build, review rounds,
@@ -47,8 +49,18 @@ it should change: tell ochavisual@un.org.
   then encode with ffmpeg (full BT.709 colour tags; it warns if a tag goes missing).
 - `references/cutout-style.md`, `references/cutout-process.md`, `templates/cutout/`,
   `scripts/new_cutout_film.py` — the cut-out style (below).
+- `references/icon-morph.md`, `templates/icon_morph/` — the icon morph (below).
 - Music with a beat: `ocha-bdu-video` → `scripts/audio/beats.py` gives every beat and bar start in seconds,
   so scene changes and big moves can land on them.
+
+---
+
+## Icon morph
+
+A loop of OCHA icons where each one comes apart into its real elements and the next builds up, the
+main shape changing through clean geometric shapes, each change set off like a button press. Starter
+with 14 aid icons already split: `templates/icon_morph/`. Method, rules (anchors, order, the press,
+timing) and checks: `references/icon-morph.md`. Assembled, every icon stays identical to the OCHA original.
 
 ---
 

@@ -2,6 +2,10 @@
 
 Newest first. Written for colleagues, in plain words.
 
+## 2026.12.16
+
+- Animation: new icon morph. Claude can make a loop of OCHA icons where each one comes apart into its real pieces and the next one builds up, with clean geometric shapes in between and a small button-press move before each change (first used in OCHA’s 2026 Year in Review). A starter with 14 aid icons is ready to reuse.
+
 ## 2026.12.15.3
 
 - Social media: headings (headlines, cover lines, kickers) no longer end with a full stop. Supporting text keeps its normal punctuation.
